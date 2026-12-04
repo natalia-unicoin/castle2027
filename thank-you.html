@@ -680,6 +680,8 @@ p{text-wrap:pretty}
 .hero .hero-subtitle,.hero p{font-size:min(clamp(17px,1.65vw,24px),2.3vh)!important;font-weight:500!important;line-height:1.45!important}}
 @media(max-width:768px){.hero .hero-title,.hero h1{font-size:34px!important}.hero .hero-subtitle,.hero p{font-size:17px!important;font-weight:500!important;line-height:1.45!important}}
 </style>
+<style id="bajada-width">p[data-unzoom],p[data-sub2],div[data-unzoom]{text-wrap:pretty!important}@media(min-width:900px){p[data-unzoom],p[data-sub2],div[data-unzoom]{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important}}</style>
+<style id="card-back-text">.partner-card-text{font-family:Inter,sans-serif!important;font-weight:500!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.45!important;letter-spacing:0!important}.partner-card:hover .partner-card-text-container{max-height:340px!important}.pillar-card p,#pillars-scroll .pillar-card p{font-family:Inter,sans-serif!important;font-weight:500!important}</style>
 </head>
 
     <body>
@@ -1077,20 +1079,26 @@ p{text-wrap:pretty}
 (function(){
   var PURPLE='#A03FA3',TEAL='#2F9E94';
   function isPurple(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(!m)return false;var r=+m[1],g=+m[2],b=+m[3];return r>g+30&&b>g+30&&Math.abs(r-b)<90;}
-  var SMALL=/^(a|an|the|and|but|or|nor|for|of|to|in|on|at|by|with|from|as|via|into|de|del|la|las|el|los|lo|le|un|una|unos|unas|y|e|o|u|al|en|con|por|para|sin|tu|tus|su|sus|mi|mis|que|se|that|eso)$/i;
+  var SMALL=/^(a|an|the|and|but|or|nor|for|of|to|in|on|at|by|with|from|as|via|into|de|del|la|las|el|los|lo|le|un|una|unos|unas|y|e|o|u|al|en|con|por|para|sin|tu|tus|su|sus|mi|mis|que|se|te|me|nos|les|le|with|than|that|si|ni)$/i;
+  var CLITIC=/^(te|me|nos|les|le)$/i;
   function titleCase(el){
-    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,first=true;
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,first=!(el.tagName==='SPAN'&&el.previousElementSibling&&getComputedStyle(el).display==='block'&&/^(la|el|los|las|de|del|que|con|y|and|that|of|the)\b/i.test(el.textContent.trim()));
     while((n=w.nextNode())){
       if(!n.nodeValue.trim())continue;
       n.nodeValue=n.nodeValue.replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*/g,function(word,off){
         var isFirst=first&&off===n.nodeValue.search(/[A-Za-zÀ-ÿ]/);
         first=false;
         var c=word.charAt(0);
+        if(!isFirst&&CLITIC.test(word))return word.toLowerCase();
         if(c!==c.toLowerCase())return word;
         if(!isFirst&&SMALL.test(word))return word;
         return c.toUpperCase()+word.slice(1);
       });
     }
+    /* última palabra de la frase: se escribe con mayúscula aunque sea pronombre/conector corto (p. ej. "Castle Cambia Eso.") */
+    var w2=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n2,last=null;
+    while((n2=w2.nextNode())){if(/[A-Za-zÀ-ÿ]/.test(n2.nodeValue))last=n2;}
+    if(last){last.nodeValue=last.nodeValue.replace(/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*)([^A-Za-zÀ-ÿ]*)$/,function(m,wd,rest){return wd.charAt(0).toUpperCase()+wd.slice(1)+rest;});}
   }
 
   function dotViolet(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return (m&&+m[1]>235&&+m[2]>235&&+m[3]>235)?'#B85AB8':'#A03FA3';}
