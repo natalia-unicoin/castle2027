@@ -739,6 +739,7 @@ p{text-wrap:pretty}
 </style>
 <style id="mc-eyebrow">.hero > .container > div{position:relative}.hero > .container > div > div:first-child{position:absolute!important;bottom:100%;left:0;right:0;margin:0 0 10px!important}</style><style id="bajada-width">p[data-unzoom],p[data-sub2],div[data-unzoom]{text-wrap:pretty!important}@media(min-width:900px){p[data-unzoom],p[data-sub2],div[data-unzoom]{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="card-back-text">.partner-card-text{font-family:Inter,sans-serif!important;font-weight:500!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.45!important;letter-spacing:0!important}.partner-card:hover .partner-card-text-container{max-height:340px!important}.pillar-card p,#pillars-scroll .pillar-card p{font-family:Inter,sans-serif!important;font-weight:500!important}</style>
+<style id="btn-std">.btn.btn-video{padding:14px 32px!important}.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{box-sizing:border-box!important;min-height:52px!important;padding:16px 34px!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;letter-spacing:1.12px!important;text-transform:uppercase!important;font-family:Inter,sans-serif!important;border-radius:999px!important}@media(max-width:768px){.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{padding:16px 24px!important}}</style>
 </head>
 <body>
     <header id="main-header">
@@ -1422,7 +1423,7 @@ p{text-wrap:pretty}
   var PURPLE='#A03FA3',TEAL='#2F9E94';
   function isPurple(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(!m)return false;var r=+m[1],g=+m[2],b=+m[3];return r>g+30&&b>g+30&&Math.abs(r-b)<90;}
   var SMALL=/^(a|an|the|and|but|or|nor|for|of|to|in|on|at|by|with|from|as|via|into|de|del|la|las|el|los|lo|le|un|una|unos|unas|y|e|o|u|al|en|con|por|para|sin|tu|tus|su|sus|mi|mis|que|se|te|me|nos|les|le|with|than|that|si|ni)$/i;
-  var CLITIC=/^(te|me|nos|les|le)$/i;
+  var CLITIC=/^(te|me|nos|les|le|es)$/i;
   function titleCase(el){
     var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,first=!(el.tagName==='SPAN'&&el.previousElementSibling&&getComputedStyle(el).display==='block'&&/^(la|el|los|las|de|del|que|con|y|and|that|of|the)\b/i.test(el.textContent.trim()));
     while((n=w.nextNode())){
@@ -1636,21 +1637,24 @@ p{text-wrap:pretty}
 </script>
 <script id="no-widow-js">
 (function(){
+  function glue(v,k){var parts=v.split(/(\s+)/),idx=[],i;for(i=parts.length-1;i>=0&&idx.length<k;i--){if(/\S/.test(parts[i]))idx.push(i);}
+    if(idx.length<k)return v;var lo=idx[idx.length-1];for(i=lo+1;i<=idx[0];i++){if(/^\s+$/.test(parts[i]))parts[i]='\u00A0';}return parts.join('');}
   function fix(){
     document.querySelectorAll('p,li,.team-role').forEach(function(e){
-      if(e.dataset.nw||e.closest('footer'))return;
-      var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,last=null;
-      while(n=w.nextNode()){if(/\S/.test(n.nodeValue))last=n;}
-      if(!last)return;
-      var v=last.nodeValue;
-      if(/\S\s+\S+\s*$/.test(v)&&e.textContent.trim().split(/\s+/).length>=4){
-        last.nodeValue=v.replace(/\s+(\S+)(\s*)$/,'\u00A0$1$2');
-      }
-      e.dataset.nw='1';
+      if(e.closest('footer'))return;
+      var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,nodes=[];
+      while(n=w.nextNode()){if(/\S/.test(n.nodeValue))nodes.push(n);}
+      nodes.forEach(function(t,i){
+        var nx=t.nextSibling;while(nx&&nx.nodeType===3&&!/\S/.test(nx.nodeValue))nx=nx.nextSibling;
+        var endsLine=(i===nodes.length-1)||(nx&&nx.nodeName==='BR');
+        if(!endsLine)return;
+        var words=t.nodeValue.trim().split(/\s+/).length;
+        if(words>=5)t.nodeValue=glue(t.nodeValue,3);
+      });
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
-  setTimeout(fix,800);
+  window.addEventListener('load',function(){fix();setTimeout(fix,300)});setTimeout(fix,800);setTimeout(fix,1600);
 })();
 </script>
 </body>
