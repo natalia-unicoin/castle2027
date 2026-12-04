@@ -262,6 +262,34 @@ h1,.hero-title{letter-spacing:0!important;}
 .pillar-card p,.diff-card p,.manifesto-card p{font-size:16px!important;line-height:1.45!important;}
 .pillar-card h3,.diff-card h3,.manifesto-card h3{text-shadow:0 1px 8px rgba(0,0,0,.45);}
 </style>
+<style id="no-widows">
+p{text-wrap:pretty}
+[data-unzoom],[data-sub2],.section-heading,.section-title,.h2-unify,h1,h2,.hero-subtitle,.section-subtitle p{text-wrap:balance}
+</style>
+<style id="footer-unify">
+/* Footer */
+        .site-footer {color:#1A1A1A; background-color: #FFFFFF; padding: 80px 0 40px; border-top: 1px solid #E5E7EB; font-family: 'Inter', sans-serif; }
+        .footer-top { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; }
+        @media(min-width: 768px){ .footer-top { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+        .brand-col { max-width: 350px; }
+        .footer-brand { height: 28px; margin-bottom: 24px; }
+        .brand-col p { font-size: 14px; color: #2A2A2A; line-height: 1.6; margin-bottom: 24px; }
+        .social-links { display: flex; gap: 20px; align-items: center; }
+        .footer-col .social-links a { color: #1A1A1A; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
+        .footer-col .social-links a:hover { opacity: 0.5; }
+        
+        .footer-col h4 { font-size: 15px; font-weight: 700; color: #1A1A1A; margin-bottom: 20px; font-family: 'Inter', sans-serif; letter-spacing: 0px;; }
+        .footer-col a { display: block; font-size: 14px; color: #2A2A2A; text-decoration: none; margin-bottom: 16px; transition: color 0.2s; }
+        .footer-col a:hover { color: #A03FA3; }
+
+        .footer-middle { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 40px 0; border-top: 1px solid #F3F4F6; border-bottom: 1px solid #F3F4F6; font-size: 11px; font-weight: 700; color: #6B7280; letter-spacing: 2px; margin-bottom: var(--spacer-30); text-align: center; }
+        .footer-middle span { flex-grow: 1; }
+        .footer-middle .divider { flex-grow: 0; color: #E5E7EB; font-weight: 300; }
+        @media(max-width: 768px){ .footer-middle { flex-direction: column; gap: 16px; } .footer-middle .divider { display: none; } }
+        
+        .footer-bottom { text-align: center; font-size: 12px; color: #6B7280; }
+.site-footer .container{max-width:1400px;margin:0 auto}
+</style>
 </head>
 <body>
 
@@ -512,20 +540,26 @@ h1,.hero-title{letter-spacing:0!important;}
     <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col footer-brand">
-                    <img src="./public/images/common/logo-white.svg?v=4" alt="Castle Logo" class="footer-logo">
-                    <p>Own Your Wealth. Own Your Future.</p>
+            <div class="footer-top">
+                <div class="footer-col brand-col">
+                    <img src="./public/images/common/logo-color.svg?v=4" alt="Castle" class="footer-brand" style="height: 48px; object-fit: contain;">
+                    <p style="margin-bottom: 20px;">Castle Is The OS Of Women's <span style="color: #A03FA3;">Wealth.</span></p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/buildyourcastle.ai/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="https://www.linkedin.com/company/buildyourcastle/about/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="https://www.youtube.com/@BuildYourCastle_ai" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <a href="https://x.com/BuildYourCastle" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="masterclass.html">MasterClass</a>
+                    <a href="partners.html">Partners</a>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>
-                    <a href="about.html">About Us</a>
-                    <a href="partners.html">Partners</a>
-                    <a href="contact.html">Contact</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Resources</h4>
-                    <a href="masterclass.html">Masterclass</a>
+                    <a href="about.html">We Are Castle</a>
+                    <a href="contact.html">Contact Us</a>
                 </div>
                 <div class="footer-col">
                     <h4>Legal</h4>
@@ -535,8 +569,8 @@ h1,.hero-title{letter-spacing:0!important;}
                 </div>
             </div>
             
-            <div style="text-align: center; font-size: 11px; color: #6B7280; margin-bottom: 15px;">
-                The images used on this site were created or modified with AI and are for illustrative purposes only.
+            <div class="footer-disclaimer" style="text-align: center; font-size: 11px; color: #6B7280; margin-bottom: 15px;">
+                All images used on this site were created or enhanced using AI and are intended for illustrative purposes only.
             </div>
             <div class="footer-bottom">
                 &copy; 2026 Castle. All rights reserved.
@@ -636,6 +670,25 @@ h1,.hero-title{letter-spacing:0!important;}
   }
   function all(){run();lilacOnDark();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+})();
+</script>
+<script id="no-widow-js">
+(function(){
+  function fix(){
+    document.querySelectorAll('p,li,.team-role').forEach(function(e){
+      if(e.dataset.nw||e.closest('footer'))return;
+      var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,last=null;
+      while(n=w.nextNode()){if(/\S/.test(n.nodeValue))last=n;}
+      if(!last)return;
+      var v=last.nodeValue;
+      if(/\S\s+\S+\s*$/.test(v)&&e.textContent.trim().split(/\s+/).length>=4){
+        last.nodeValue=v.replace(/\s+(\S+)(\s*)$/,'\u00A0$1$2');
+      }
+      e.dataset.nw='1';
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+  setTimeout(fix,800);
 })();
 </script>
 </body>
