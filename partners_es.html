@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -708,7 +708,7 @@ p{text-wrap:pretty}
 <style id="bajada-width">p[data-unzoom],p[data-sub2],div[data-unzoom]{text-wrap:pretty!important}@media(min-width:900px){p[data-unzoom],p[data-sub2],div[data-unzoom]{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="card-back-text">.partner-card-text{font-family:Inter,sans-serif!important;font-weight:500!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.45!important;letter-spacing:0!important}.partner-card:hover .partner-card-text-container{max-height:340px!important}.pillar-card p,#pillars-scroll .pillar-card p{font-family:Inter,sans-serif!important;font-weight:500!important}</style>
 <style id="btn-std">.btn.btn-video{padding:14px 32px!important}.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{box-sizing:border-box!important;min-height:52px!important;padding:16px 34px!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;letter-spacing:1.12px!important;text-transform:uppercase!important;font-family:Inter,sans-serif!important;border-radius:999px!important}@media(max-width:768px){.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{padding:16px 24px!important}}</style>
-</head>
+<style id="nav-fit">@media(min-width:769px) and (max-width:1100px){.nav-links{gap:clamp(12px,2vw,22px)!important;flex-wrap:nowrap!important}.nav-links a{font-size:13px!important;letter-spacing:.3px!important;white-space:nowrap!important}.header-actions{gap:12px!important}.header-logo img{max-width:130px}}</style></head>
 
     <body>
     <header id="main-header">
@@ -840,7 +840,7 @@ p{text-wrap:pretty}
                 </div>
                 <!-- Card 2 -->
                 <div class="partner-card">
-                    <img src="./public/images/common/partner2.jpg" alt="Content Creators" style="object-position: center 5%;">
+                    <img src="./public/images/common/partner2.jpg" alt="Content Creators" style="object-position: center 5%;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay"></div>
                     <div class="partner-card-content">
                         <h3 class="partner-card-title">Creadoras<br>de Contenido</h3>
@@ -851,7 +851,7 @@ p{text-wrap:pretty}
                 </div>
                 <!-- Card 3 -->
                 <div class="partner-card">
-                    <img src="./public/images/common/partner3.jpg" alt="Brands & Companies" style="object-position: 25% center;">
+                    <img src="./public/images/common/partner3.jpg" alt="Brands & Companies" style="object-position: 25% center;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay"></div>
                     <div class="partner-card-content">
                         <h3 class="partner-card-title">Marcas<br>& Compañías</h3>
@@ -862,7 +862,7 @@ p{text-wrap:pretty}
                 </div>
                 <!-- Card 4 -->
                 <div class="partner-card">
-                    <img src="./public/images/common/partner4.jpg" alt="Organizations" style="object-position: center 20%;">
+                    <img src="./public/images/common/partner4.jpg" alt="Organizations" style="object-position: center 20%;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay"></div>
                     <div class="partner-card-content">
                         <h3 class="partner-card-title">Organizaciones<br>de Mujeres</h3>
@@ -873,7 +873,7 @@ p{text-wrap:pretty}
                 </div>
                 <!-- Card 5 -->
                 <div class="partner-card">
-                    <img src="./public/images/common/leaders.jpg" alt="Experts & Coaches">
+                    <img src="./public/images/common/leaders.jpg" alt="Experts & Coaches" loading="lazy" decoding="async">
                     <div class="partner-card-overlay"></div>
                     <div class="partner-card-content">
                         <h3 class="partner-card-title">Expertas<br>& Coaches</h3>
@@ -1240,7 +1240,7 @@ p{text-wrap:pretty}
                 <!-- Form message container -->
                 <div id="form_message" style="display: none; margin-top: 10px; padding: 15px; border-radius: 6px; font-weight: 400; text-align: center; font-size: 14px;"></div>
 
-                <p style="font-size: 11px; color: #6B7280; text-align: center; margin-top: 18px; margin-bottom: 0; line-height: 1.4;">Al hacer clic en "Aplicar Ahora", confirmas que has leído y aceptas nuestra <a href="terminos-es.html" style="color: #A03FA3; text-decoration: underline;">Política de Privacidad</a>.</p>
+                <p style="font-size: 11px; color: #6B7280; text-align: center; margin-top: 18px; margin-bottom: 0; line-height: 1.4;">Al hacer clic en "Aplicar Ahora", confirmas que has leído y aceptas nuestra <a href="terms-of-service_es.html" style="color: #A03FA3; text-decoration: underline;">Política de Privacidad</a>.</p>
 
                 <button type="submit" id="submit_btn" style="width: 100%; background-color: #A03FA3; color: #FFFFFF; font-weight: 700; letter-spacing: 1.5px; padding: 14px; border-radius: 50px; border: none; font-size: 15px; cursor: pointer; transition: background 0.2s, transform 0.2s; box-shadow: 0 10px 20px rgba(160,63,163,0.3); font-family: 'Inter Tight', sans-serif; text-transform: uppercase; margin-top: 10px;">APLICAR AHORA</button>
             </form>
@@ -1248,107 +1248,7 @@ p{text-wrap:pretty}
     </div>
 
     <!-- Mobile Horizontal Scroll Intersection Observer -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const indicatorContainers = document.querySelectorAll('.mobile-scroll-indicators');
-            
-            indicatorContainers.forEach(container => {
-                const targetId = container.getAttribute('data-target');
-                const scrollRow = document.getElementById(targetId);
-                if (!scrollRow) return;
-                
-                const cards = Array.from(scrollRow.children);
-                if (cards.length === 0) return;
-                
-                // Create dots
-                cards.forEach((_, index) => {
-                    const dot = document.createElement('div');
-                    dot.className = 'scroll-dot' + (index === 0 ? ' active' : '');
-                    container.appendChild(dot);
-                });
-                
-                const dots = container.querySelectorAll('.scroll-dot');
-                
-                // Observer to update dots when scrolling
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            const index = cards.indexOf(entry.target);
-                            dots.forEach(d => d.classList.remove('active'));
-                            if(dots[index]) dots[index].classList.add('active');
-                        }
-                    });
-                }, {
-                    root: scrollRow,
-                    threshold: 0.6 // Card is active when 60% visible
-                });
-                
-                cards.forEach(card => observer.observe(card));
-            });
-        });
     
-        // Word-by-Word Scroll Reveal
-        const revealParagraphs = document.querySelectorAll(".scroll-reveal-paragraph");
-        let allSpans = [];
-        if (revealParagraphs.length > 0) {
-            revealParagraphs.forEach(revealText => {
-                const words = revealText.innerText.split(/(\s+|&mdash;)/); // split by space or em-dash
-                revealText.innerHTML = '';
-                words.forEach(word => {
-                    if(word.trim() === '' && word !== '&mdash;') {
-                        revealText.appendChild(document.createTextNode(word));
-                    } else if(word.length > 0) {
-                        const span = document.createElement('span');
-                        span.className = 'reveal-word';
-                        span.innerHTML = word;
-                        revealText.appendChild(span);
-                        allSpans.push(span);
-                    }
-                });
-            });
-
-            const wordSpans = allSpans;
-            const scrollContainer = document.getElementById("scroll-reveal-container");
-            
-            const handleScrollReveal = () => {
-                const rect = scrollContainer.getBoundingClientRect();
-                const windowHeight = window.innerHeight;
-                
-                const start = windowHeight * 0.90; // Start revealing slightly above bottom
-                const end = windowHeight * 0.10;   // Finish near top
-                
-                const elementTop = rect.top;
-                const elementHeight = rect.height;
-                
-                let progress = (start - elementTop) / (start - end + elementHeight);
-                progress = Math.max(0, Math.min(1, progress));
-                
-                const activeCount = Math.floor(progress * wordSpans.length);
-                
-                wordSpans.forEach((span, index) => {
-                    if(index < activeCount) {
-                        span.classList.add('active');
-                    } else {
-                        span.classList.remove('active');
-                    }
-                });
-            };
-
-            // Hook onto scroll and scroll-snap container if exists
-            const snapSections = document.querySelectorAll('.snap-section');
-            if(window.innerWidth >= 1024) {
-               // The body handles the scroll since flex/snap architecture
-               document.body.addEventListener('scroll', handleScrollReveal);
-            }
-            window.addEventListener('scroll', handleScrollReveal);
-            document.documentElement.addEventListener('scroll', handleScrollReveal);
-            
-            // Re-check frequently just in case of weird scroll-snap behavior
-            setInterval(handleScrollReveal, 100);
-            
-            handleScrollReveal();
-        }
-    </script>
 
     
 <!-- Unified CTA Modal -->
@@ -1476,127 +1376,7 @@ p{text-wrap:pretty}
     </script>
     
 
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
-    <script>
-        let iti;
-        
-        function updateDynamicFields() {
-            const isContact = document.getElementById('chk_contact').checked;
-            const isPartner = document.getElementById('chk_partner').checked;
-            const isMasterclass = document.getElementById('chk_masterclass').checked;
-            const isWaitlist = document.getElementById('chk_waitlist').checked;
-            
-            document.getElementById('dyn_contact').style.display = isContact ? 'block' : 'none';
-            document.getElementById('dyn_partner').style.display = isPartner ? 'block' : 'none';
-            document.getElementById('dyn_b2b').style.display = (isPartner || isContact || isMasterclass) ? 'flex' : 'none';
-            document.getElementById('dyn_invest').style.display = (isMasterclass || isWaitlist) ? 'block' : 'none';
-            
-            // Toggle required attributes
-            document.getElementById('message').required = isContact;
-            document.getElementById('partnertype').required = isPartner;
-        }
-
-        // Setup listeners
-        document.addEventListener("DOMContentLoaded", function() {
-            if(document.getElementById('chk_contact')) document.getElementById('chk_contact').addEventListener('change', updateDynamicFields);
-            if(document.getElementById('chk_partner')) document.getElementById('chk_partner').addEventListener('change', updateDynamicFields);
-            if(document.getElementById('chk_masterclass')) document.getElementById('chk_masterclass').addEventListener('change', updateDynamicFields);
-            if(document.getElementById('chk_waitlist')) document.getElementById('chk_waitlist').addEventListener('change', updateDynamicFields);
-            
-            const phoneInput = document.querySelector("#phone_intl");
-            if (phoneInput) {
-                iti = window.intlTelInput(phoneInput, {
-                    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js",
-                    preferredCountries: ['es', 'us', 'mx', 'ar', 'co'],
-                    separateDialCode: true
-                });
-            }
-        });
-        
-        let isOpening = false;
-        function openUnifiedModal(sourceType) {
-            if(isOpening) return;
-            isOpening = true;
-            
-            if(document.getElementById('waitlistModal')) {
-                document.getElementById('waitlistModal').style.display = 'flex';
-                document.getElementById('form_message').style.display = 'none';
-            }
-            
-            // Uncheck all main interests first
-            if(document.getElementById('chk_waitlist')) document.getElementById('chk_waitlist').checked = false;
-            if(document.getElementById('chk_masterclass')) document.getElementById('chk_masterclass').checked = false;
-            if(document.getElementById('chk_partner')) document.getElementById('chk_partner').checked = false;
-            if(document.getElementById('chk_contact')) document.getElementById('chk_contact').checked = false;
-            if(document.getElementById('chk_newsletter')) document.getElementById('chk_newsletter').checked = false;
-            
-            // Always keep newsletter subscription checked by default
-            if(document.getElementById('chk_subscription')) document.getElementById('chk_subscription').checked = true;
-
-            // Check based on source
-            if (sourceType === 'waitlist') {
-                if(document.getElementById('chk_waitlist')) document.getElementById('chk_waitlist').checked = true;
-            } else if (sourceType === 'masterclass') {
-                if(document.getElementById('chk_masterclass')) document.getElementById('chk_masterclass').checked = true;
-            } else if (sourceType === 'partner') {
-                if(document.getElementById('chk_partner')) document.getElementById('chk_partner').checked = true;
-            } else if (sourceType === 'contact') {
-                if(document.getElementById('chk_contact')) document.getElementById('chk_contact').checked = true;
-            } else if (sourceType === 'newsletter') {
-                if(document.getElementById('chk_newsletter')) document.getElementById('chk_newsletter').checked = true;
-            }
-
-            updateDynamicFields();
-            isOpening = false;
-        }
-
-        function submitMailchimpJSONP(form) {
-            const btn = document.getElementById('submit_btn');
-            const originalText = btn ? btn.innerText : 'SUBMIT';
-            const isEs = document.documentElement.lang === 'es';
-            if (btn) {
-                btn.innerText = isEs ? 'ENVIANDO...' : 'SENDING...';
-                btn.disabled = true;
-            }
-            
-            // Collect interests
-            let interests = [];
-            if (document.getElementById('chk_masterclass') && document.getElementById('chk_masterclass').checked) interests.push("Masterclass");
-            if (document.getElementById('chk_waitlist') && document.getElementById('chk_waitlist').checked) interests.push("Waitlist");
-            if (document.getElementById('chk_partner') && document.getElementById('chk_partner').checked) interests.push("Partner");
-            if (document.getElementById('chk_contact') && document.getElementById('chk_contact').checked) interests.push("Contact");
-            if (document.getElementById('chk_newsletter') && document.getElementById('chk_newsletter').checked) interests.push("Newsletter");
-            
-            if (interests.length === 0) {
-                interests.push("No specific interest");
-            }
-
-            if (document.getElementById('unifiedSource')) {
-                document.getElementById('unifiedSource').value = interests.join(", ");
-            }
-
-            // Simulate form submission success
-            setTimeout(() => {
-                if (btn) {
-                    btn.innerText = originalText;
-                    btn.disabled = false;
-                }
-                const msgDiv = document.getElementById('form_message');
-                if (msgDiv) {
-                    msgDiv.style.display = 'block';
-                    msgDiv.style.backgroundColor = '#D1FAE5';
-                    msgDiv.style.color = '#065F46';
-                    msgDiv.innerHTML = isEs ? '¡Gracias! Hemos recibido tu información con éxito.' : 'Thank you! We have successfully received your information.';
-                }
-                form.reset();
-                if (typeof updateDynamicFields === 'function') updateDynamicFields();
-                setTimeout(() => { 
-                    if(document.getElementById('waitlistModal')) document.getElementById('waitlistModal').style.display='none'; 
-                    if (msgDiv) msgDiv.style.display='none'; 
-                }, 4000);
-            }, 1000);
-        }
-    </script>
+    
     
 <script id="title-dots">
 (function(){

@@ -740,7 +740,7 @@ p{text-wrap:pretty}
 <style id="mc-eyebrow">.hero > .container > div{position:relative}.hero > .container > div > div:first-child{position:absolute!important;bottom:100%;left:0;right:0;margin:0 0 10px!important}</style><style id="bajada-width">p[data-unzoom],p[data-sub2],div[data-unzoom]{text-wrap:pretty!important}@media(min-width:900px){p[data-unzoom],p[data-sub2],div[data-unzoom]{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important}}</style>
 <style id="card-back-text">.partner-card-text{font-family:Inter,sans-serif!important;font-weight:500!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.45!important;letter-spacing:0!important}.partner-card:hover .partner-card-text-container{max-height:340px!important}.pillar-card p,#pillars-scroll .pillar-card p{font-family:Inter,sans-serif!important;font-weight:500!important}</style>
 <style id="btn-std">.btn.btn-video{padding:14px 32px!important}.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{box-sizing:border-box!important;min-height:52px!important;padding:16px 34px!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;letter-spacing:1.12px!important;text-transform:uppercase!important;font-family:Inter,sans-serif!important;border-radius:999px!important}@media(max-width:768px){.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{padding:16px 24px!important}}</style>
-</head>
+<style id="nav-fit">@media(min-width:769px) and (max-width:1100px){.nav-links{gap:clamp(12px,2vw,22px)!important;flex-wrap:nowrap!important}.nav-links a{font-size:13px!important;letter-spacing:.3px!important;white-space:nowrap!important}.header-actions{gap:12px!important}.header-logo img{max-width:130px}}</style></head>
 <body>
     <header id="main-header">
         <a href="index.html" class="header-logo">
@@ -749,7 +749,7 @@ p{text-wrap:pretty}
         </a>
         <nav class="nav-links" id="main-nav">
             <a href="about.html" style="text-transform: none;">We are Castle</a>
-            <a href="programa_es.html" style="text-transform: none;">Reset</a>
+            <a href="reset.html" style="text-transform: none;">Reset</a>
             <a href="masterclass.html" style="text-transform: none;">MasterClass</a>
             <a href="partners.html" style="text-transform: none;">Partners</a>
             <a href="contact.html" style="text-transform: none;">Contact Us</a>
@@ -760,7 +760,7 @@ p{text-wrap:pretty}
         <div class="header-actions">
             <select class="lang-select" onchange="if(this.value) { localStorage.setItem('lang_selected', 'true'); window.location.href=this.value; }">
                 <option value="reset.html" selected>ENG</option>
-                <option value="reset_es.html">ESP</option>
+                <option value="programa_es.html">ESP</option>
             </select>
         </div>
     </header>
@@ -891,7 +891,7 @@ p{text-wrap:pretty}
             <div class="partnerships-grid">
                 <!-- Card 1 -->
                 <div class="partner-card group" style="position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1/2; cursor: pointer;">
-                    <img src="./public/images/common/partner1-entrepreneurs.jpg?v=1" alt="Entrepreneurs" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s ease;">
+                    <img src="./public/images/common/partner1-entrepreneurs.jpg?v=1" alt="Entrepreneurs" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s ease;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%); transition: background 0.3s ease; top: auto;"></div>
                     <div class="partner-card-content" style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; height: 100%;">
                         <h3 class="partner-card-title" style="color: #FFFFFF; font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; line-height: 1.2; margin: 0; font-family: 'Inter', sans-serif;">Entrepreneurs</h3>
@@ -900,7 +900,7 @@ p{text-wrap:pretty}
 
                 <!-- Card 2 -->
                 <div class="partner-card group" style="position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1/2; cursor: pointer;">
-                    <img src="./public/images/common/partner2-professionals.jpg?v=1" alt="Professionals" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s ease;">
+                    <img src="./public/images/common/partner2-professionals.jpg?v=1" alt="Professionals" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s ease;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%); transition: background 0.3s ease; top: auto;"></div>
                     <div class="partner-card-content" style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; height: 100%;">
                         <h3 class="partner-card-title" style="color: #FFFFFF; font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; line-height: 1.2; margin: 0; font-family: 'Inter', sans-serif;">Professionals</h3>
@@ -909,7 +909,7 @@ p{text-wrap:pretty}
 
                 <!-- Card 3 -->
                 <div class="partner-card group" style="position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1/2; cursor: pointer;">
-                    <img src="./public/images/common/partner3-creators.jpg?v=2" alt="Creators" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s ease;">
+                    <img src="./public/images/common/partner3-creators.jpg?v=2" alt="Creators" style="width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.7s ease;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%); transition: background 0.3s ease; top: auto;"></div>
                     <div class="partner-card-content" style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; height: 100%;">
                         <h3 class="partner-card-title" style="color: #FFFFFF; font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; line-height: 1.2; margin: 0; font-family: 'Inter', sans-serif;">Creators</h3>
@@ -918,7 +918,7 @@ p{text-wrap:pretty}
 
                 <!-- Card 4 -->
                 <div class="partner-card group" style="position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1/2; cursor: pointer;">
-                    <img src="./public/images/common/partner4-leaders.jpg?v=1" alt="Leaders" style="width: 100%; height: 100%; object-fit: cover; object-position: 30% center; transition: transform 0.7s ease;">
+                    <img src="./public/images/common/partner4-leaders.jpg?v=1" alt="Leaders" style="width: 100%; height: 100%; object-fit: cover; object-position: 30% center; transition: transform 0.7s ease;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%); transition: background 0.3s ease; top: auto;"></div>
                     <div class="partner-card-content" style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; height: 100%;">
                         <h3 class="partner-card-title" style="color: #FFFFFF; font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; line-height: 1.2; margin: 0; font-family: 'Inter', sans-serif;">Leaders</h3>
@@ -927,7 +927,7 @@ p{text-wrap:pretty}
 
                 <!-- Card 5 -->
                 <div class="partner-card group" style="position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1/2; cursor: pointer;">
-                    <img src="./public/images/common/partner5-visionaries.jpg?v=1" alt="Visionaries" style="width: 100%; height: 100%; object-fit: cover; object-position: 40% center; transition: transform 0.7s ease;">
+                    <img src="./public/images/common/partner5-visionaries.jpg?v=1" alt="Visionaries" style="width: 100%; height: 100%; object-fit: cover; object-position: 40% center; transition: transform 0.7s ease;" loading="lazy" decoding="async">
                     <div class="partner-card-overlay" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%); transition: background 0.3s ease; top: auto;"></div>
                     <div class="partner-card-content" style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; justify-content: flex-end; height: 100%;">
                         <h3 class="partner-card-title" style="color: #FFFFFF; font-size: clamp(16px, 1.5vw, 20px); font-weight: 500; line-height: 1.2; margin: 0; font-family: 'Inter', sans-serif;">Visionaries</h3>
