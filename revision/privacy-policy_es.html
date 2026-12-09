@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castle | Aduéñate de tu Dinero. Aduéñate de tu Futuro.</title>
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://buildyourcastle.ai/">
+    <meta property="og:title" content="Castle | Aduéñate de tu Dinero. Aduéñate de tu Futuro.">
+    <meta property="og:description" content="The AI-powered platform helping Women build Wealth, invest with confidence, and earn rewards for financial progress.">
+    <meta property="og:image" content="https://buildyourcastle.ai/public/images/common/hero-bg.jpg?v=5">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://buildyourcastle.ai/">
+    <meta name="twitter:title" content="Castle | Aduéñate de tu Dinero. Aduéñate de tu Futuro.">
+    <meta name="twitter:description" content="The AI-powered platform helping Women build Wealth, invest with confidence, and earn rewards for financial progress.">
+    <meta name="twitter:image" content="https://buildyourcastle.ai/public/images/common/hero-bg.jpg?v=5">
+
+    <link rel="icon" href="./public/images/common/favicon.png?v=10" type="image/png">
+    <link rel="shortcut icon" href="./public/images/common/favicon.png?v=10">
+    <link rel="apple-touch-icon" href="./public/images/common/favicon.png?v=10">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 16px clamp(30px, 5vw, 100px);
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            z-index: 100; border-bottom: 1px solid #E5E7EB; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .header-logo img { height: 32px; width: auto; object-fit: contain; transition: transform 0.3s; }
+        .header-logo:hover img { transform: scale(1.05); }
+        
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-links a { color: #1A1A1A; text-decoration: none; font-size: 15px; font-weight: 700; font-family: 'Inter', sans-serif; transition: color 0.2s;  letter-spacing: 1px; }
+        .nav-links a:hover { color: #A03FA3; }
+        
+        .header-actions { display: flex; align-items: center; gap: 24px; }
+        .lang-select { 
+            background-color: transparent; border: 1px solid #E5E7EB; font-family: 'Inter', sans-serif;
+            background-repeat: no-repeat; background-position: right 4px center; background-size: 16px;
+            -webkit-appearance: none; appearance: none;
+            font-weight: 700; font-size: 14px; color: #1A1A1A !important; cursor: pointer; outline: none; padding: 4px 24px 4px 8px; border-radius: 4px;
+        }
+        .lang-select option { color: #1A1A1A; }
+        .btn-nav {
+            background: rgba(17,17,17,0.05); color: #1A1A1A; border: 1px solid rgba(17,17,17,0.1);
+            padding: 10px 24px; border-radius: 5px; font-size: 12px; font-weight: 700; 
+            text-decoration: none; transition: all 0.3s; font-family: 'Inter', sans-serif;
+            letter-spacing: 1px; white-space: nowrap; 
+        }
+        .btn-nav:hover { background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A; }
+
+        @media(max-width: 768px){
+            .desktop-only { display: none !important; }
+        }
+
+        /* Legal Content */
+        .legal-container {
+            max-width: 900px;
+            margin: 120px auto 80px auto;
+            padding: 0 24px;
+        }
+        .legal-container h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        .legal-container h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #A03FA3;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #F3F4F6;
+            padding-bottom: 8px;
+        }
+        .legal-container h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        .legal-container p {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .legal-container ul {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+        .legal-container li {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .legal-container a {
+            color: #A03FA3;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .legal-container a:hover {
+            text-decoration: underline;
+        }
+        .last-updated {
+            font-size: 14px;
+            color: #6B7280 !important;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        .contact-details {
+            background: #F9FAFB;
+            border-left: 4px solid #A03FA3;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+            color: #4B5563;
+        }
+
+        /* Table Styling */
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 15px;
+            text-align: left;
+        }
+        .legal-table th, .legal-table td {
+            padding: 14px 16px;
+            border: 1px solid #E5E7EB;
+        }
+        .legal-table th {
+            background-color: #F9FAFB;
+            font-weight: 700;
+            color: #1A1A1A;
+        }
+        .legal-table td code {
+            background-color: #F3F4F6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        @media(max-width: 600px){
+            .legal-table, .legal-table tbody, .legal-table tr, .legal-table td, .legal-table th {
+                display: block;
+                width: 100%;
+            }
+            .legal-table tr {
+                margin-bottom: 15px;
+                border: 1px solid #E5E7EB;
+            }
+            .legal-table td, .legal-table th {
+                border: none;
+                border-bottom: 1px solid #F3F4F6;
+            }
+            .legal-table th {
+                display: none;
+            }
+            .legal-table td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                display: block;
+                margin-bottom: 4px;
+            }
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #111111;
+            color: #FFFFFF;
+            padding: 80px 4vw 40px 4vw;
+            font-family: 'Inter', sans-serif;
+        }
+        .site-footer .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        .footer-logo {
+            height: 32px;
+            margin-bottom: 20px;
+        }
+        .footer-brand p {
+            color: #9CA3AF;
+            font-size: 15px;
+            max-width: 250px;
+            line-height: 1.5;
+        }
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .footer-col a {
+            display: block;
+            color: #9CA3AF;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: #FFFFFF;
+        }
+        .footer-bottom {
+            border-top: 1px solid #1F2937;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #9CA3AF;
+        }
+    </style>
+<style>@font-face{font-family:'Cal Sans';src:url('./public/fonts/cal-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}</style>
+<style id="titles-calsans">
+h1,h2,h3,h4,.hero-title,.section-title,.section-heading,.blog-title,.partner-card-title{font-family:'Cal Sans','Inter',sans-serif!important;font-weight:400!important;}
+h1 *,h2 *,h3 *,h4 *,.hero-title *,.section-title *,.section-heading *{font-family:'Cal Sans','Inter',sans-serif!important;font-weight:400!important;}
+</style>
+<style id="btn-modern">
+.btn,.btn-large,.final-btn,.subscribe-btn,.btn-video,button[type="submit"],#cookie-banner button,a[style*="border-radius: 50px"],button[style*="border-radius: 50px"],a[style*="border-radius:50px"],button[style*="border-radius:50px"]{
+  text-transform:uppercase!important;font-weight:700!important;font-size:14px!important;letter-spacing:0.08em!important;
+  padding:16px 34px!important;min-height:52px;line-height:1.2!important;border-radius:999px!important;box-sizing:border-box;
+}
+</style>
+<style id="legibility">
+/* 1. Títulos: espaciado normal entre letras */
+h1,h2,h3,h4,.hero-title,.section-title,.section-heading,.blog-title,.partner-card-title,[style*="Cal Sans"],.pillar-card h3,.partner-card-title,.diff-card h3,.manifesto-card h3,.title-dot{letter-spacing:-0.1px!important;word-spacing:0.1em!important;}
+h1,.hero-title{letter-spacing:0!important;}
+/* 3. Texto sobre fotos: más contraste y tamaño */
+.pillar-card>div[style*="linear-gradient"],.partner-card>div[style*="linear-gradient"],.diff-card>div[style*="linear-gradient"],.manifesto-card>div[style*="linear-gradient"]{background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.05) 75%)!important;}
+.pillar-card>div[style*="linear-gradient"]{background:linear-gradient(to bottom,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 42%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.35) 100%)!important;}
+.pillar-card p,.diff-card p,.manifesto-card p{font-size:16px!important;line-height:1.45!important;}
+.pillar-card h3,.diff-card h3,.manifesto-card h3{text-shadow:0 1px 8px rgba(0,0,0,.45);}
+</style>
+<style id="no-widows">
+p{text-wrap:pretty}
+[data-unzoom],[data-sub2],.section-heading,.section-title,.h2-unify,h1,h2,.hero-subtitle,.section-subtitle p{text-wrap:balance}
+</style>
+<style id="footer-unify">
+/* Footer */
+        .site-footer {color:#1A1A1A; background-color: #FFFFFF; padding: 80px 0 40px; border-top: 1px solid #E5E7EB; font-family: 'Inter', sans-serif; }
+        .footer-top { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; }
+        @media(min-width: 768px){ .footer-top { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+        .brand-col { max-width: 350px; }
+        .footer-brand { height: 28px; margin-bottom: 24px; }
+        .brand-col p { font-size: 14px; color: #2A2A2A; line-height: 1.6; margin-bottom: 24px; }
+        .social-links { display: flex; gap: 20px; align-items: center; }
+        .footer-col .social-links a { color: #1A1A1A; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
+        .footer-col .social-links a:hover { opacity: 0.5; }
+        
+        .footer-col h4 { font-size: 15px; font-weight: 700; color: #1A1A1A; margin-bottom: 20px; font-family: 'Inter', sans-serif; letter-spacing: 0px;; }
+        .footer-col a { display: block; font-size: 14px; color: #2A2A2A; text-decoration: none; margin-bottom: 16px; transition: color 0.2s; }
+        .footer-col a:hover { color: #A03FA3; }
+
+        .footer-middle { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 40px 0; border-top: 1px solid #F3F4F6; border-bottom: 1px solid #F3F4F6; font-size: 11px; font-weight: 700; color: #6B7280; letter-spacing: 2px; margin-bottom: var(--spacer-30); text-align: center; }
+        .footer-middle span { flex-grow: 1; }
+        .footer-middle .divider { flex-grow: 0; color: #E5E7EB; font-weight: 300; }
+        @media(max-width: 768px){ .footer-middle { flex-direction: column; gap: 16px; } .footer-middle .divider { display: none; } }
+        
+        .footer-bottom { text-align: center; font-size: 12px; color: #6B7280; }
+.site-footer .container{max-width:1400px;margin:0 auto}
+</style>
+<style id="bajada-width">p[data-unzoom],p[data-sub2],div[data-unzoom]{text-wrap:pretty!important}@media(min-width:900px){p[data-unzoom],p[data-sub2],div[data-unzoom]{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important}}</style>
+<style id="btn-std">.btn.btn-video{padding:14px 32px!important}.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{box-sizing:border-box!important;min-height:52px!important;padding:16px 34px!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;letter-spacing:1.12px!important;text-transform:uppercase!important;font-family:Inter,sans-serif!important;border-radius:999px!important}@media(max-width:768px){.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{padding:16px 24px!important}}</style>
+<style id="mob-fix">@media(max-width:768px){.btn-nav{display:none!important}}main a,article a,.container a,li a{overflow-wrap:anywhere}</style></head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="index_es.html" class="header-logo">
+            <img src="./public/images/common/logo-color.svg?v=4" alt="Castle Logo">
+        </a>
+        <nav class="nav-links desktop-only">
+            
+            <a href="about_es.html">SOBRE NOSOTROS</a>
+            <a href="partners_es.html">SOCIOS</a>
+            <a href="masterclass_es.html">MASTERCLASS</a>
+            <a href="programa_es.html">RESET</a>
+            <a href="contact_es.html">CONTACTO</a>
+        
+        </nav>
+        <div class="header-actions">
+            <select class="lang-select" onchange="location = this.value;" style="color: #1A1A1A !important; border-color: #E5E7EB; background-image: url('data:image/svg+xml;utf8,<svg fill='%231A1A1A' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>');">
+                <option value="privacy-policy.html">EN</option>
+                <option value="privacy-policy_es.html" selected>ES</option>
+            </select>
+            <a href="index.html" class="btn-nav">ENTRAR A LA APP</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="legal-container">
+        
+<h1>Política de Privacidad</h1>
+<p class="last-updated">Fecha de vigencia: 25 de mayo de 2026 | Última actualización: 25 de mayo de 2026</p>
+
+<h2>1. Introducción</h2>
+<p>Build Your Castle, Inc., que opera bajo el nombre comercial de "Castle" ("Castle", "nosotros", "nos" o "nuestro"), se compromete a proteger tu privacidad. Esta Política de Privacidad explica cómo recopilamos, utilizamos, divulgamos y protegemos tu información personal cuando visitas nuestro sitio web en <a href="https://buildyourcastle.ai">buildyourcastle.ai</a> (el "Sitio"), utilizas nuestra plataforma, aplicaciones y servicios (colectivamente, los "Servicios"), o interactúas con nosotros de cualquier otra manera.</p>
+<p>Lee esta Política de Privacidad detenidamente. Al acceder o utilizar nuestros Servicios, reconoces que has leído, entendido y aceptas las prácticas descritas en esta Política de Privacidad. Si no estás de acuerdo con esta Política de Privacidad, no utilices nuestros Servicios.</p>
+<p>Esta Política de Privacidad se incorpora y forma parte de nuestros Términos de Uso. Los términos en mayúscula utilizados pero no definidos aquí tienen el significado que se les otorga en nuestros Términos de Uso.</p>
+
+<h2>2. Quiénes Somos</h2>
+<p>Castle es un Ecosistema Financiero de Inteligencia Artificial diseñado para ayudar a las mujeres a construir riqueza, invertir con confianza y transformar su relación con el dinero. Nuestra plataforma ofrece contenido educativo (incluyendo la serie de MasterClasses en vivo), un Coach de Dinero y Riqueza impulsado por IA, cohortes comunitarias, un Marketplace de Inversiones curado, un Programa de Socios y servicios relacionados. Castle es operado por:</p>
+<p class="contact-details">
+    <strong>Build Your Castle, Inc.</strong><br>
+    Una corporación constituida bajo las leyes del Estado de Delaware, Estados Unidos de América<br>
+    Consultas de Privacidad: <a href="mailto:legal@buildyourcastle.ai">legal@buildyourcastle.ai</a>
+</p>
+
+<h2>3. Información que recopilamos</h2>
+<p>Recopilamos información sobre ti de varias maneras, como se describe a continuación.</p>
+
+<h3>3.1 Información que proporcionas directamente</h3>
+<p>Cuando interactúas con nuestros Servicios, como unirte a nuestra lista de espera, solicitar una MasterClass, registrarte como Socio, contactarnos o suscribirte a nuestro boletín, puedes proporcionarnos las siguientes categorías de información personal:</p>
+<ul>
+    <li><strong>Información de identidad y contacto:</strong> Nombre completo, dirección de correo electrónico, número de teléfono.</li>
+    <li><strong>Información demográfica:</strong> Rango de edad, país de residencia.</li>
+    <li><strong>Información profesional:</strong> Nombre de la empresa u organización, título del puesto o función.</li>
+    <li><strong>Perfiles de redes sociales:</strong> URL del perfil de LinkedIn, usuario de Instagram o enlace al perfil.</li>
+    <li><strong>Comunicaciones:</strong> Mensajes, consultas y otros contenidos que envíes a través de nuestros formularios o directamente a nosotros.</li>
+    <li><strong>Preferencias y consentimientos:</strong> Tus preferencias de comunicación y los consentimientos que proporcionas al enviar formularios (por ejemplo, consentimiento para recibir actualizaciones, boletines o notificaciones de eventos).</li>
+    <li><strong>Información de cuenta financiera (característica futura):</strong> Cuando elijas integrar cuentas financieras externas con la plataforma Castle, podemos recopilar datos financieros, identificadores de cuenta, saldos e historial de transacciones según lo permita la ley aplicable y tu proveedor de cuenta.</li>
+</ul>
+
+<h3>3.2 Información recopilada automáticamente</h3>
+<p>Cuando visitas o utilizas nuestros Servicios, nosotros y nuestros proveedores de servicios externos recopilamos automáticamente cierta información técnica y de uso, incluyendo:</p>
+<ul>
+    <li><strong>Información técnica y del dispositivo:</strong> Dirección IP, tipo y versión del navegador, sistema operativo, identificadores del dispositivo y modelo de hardware.</li>
+    <li><strong>Datos de uso:</strong> Páginas visitadas, enlaces en los que se hizo clic, tiempo dedicado a las páginas, URL de referencia, términos de búsqueda utilizados para encontrar nuestro Sitio y otros datos de interacción.</li>
+    <li><strong>Datos de ubicación:</strong> Ubicación geográfica general inferida de tu dirección IP (a nivel de país o región).</li>
+    <li><strong>Cookies y tecnologías de seguimiento:</strong> Información recopilada a través de cookies, etiquetas de píxel, balizas web y tecnologías similares. Consulta nuestra Política de Cookies para obtener información detallada.</li>
+</ul>
+
+<h3>3.3 Información de terceros</h3>
+<p>Podemos recibir información sobre ti de terceros, incluyendo:</p>
+<ul>
+    <li>Plataformas de redes sociales (por ejemplo, LinkedIn, Instagram, YouTube, X/Twitter), si interactúas con nuestras cuentas de redes sociales o proporcionas tus usuarios de redes sociales.</li>
+    <li>Organizaciones asociadas, patrocinadores o co-promotores que comparten información sobre posibles participantes de la plataforma de acuerdo con sus propias políticas de privacidad.</li>
+    <li>Proveedores de análisis que suministran información agregada o desidentificada sobre los patrones de uso.</li>
+    <li>La Fundación Unicoin y entidades afiliadas que apoyan la plataforma Castle, en la medida permitida por la ley aplicable y sus respectivas políticas de privacidad.</li>
+</ul>
+
+<h2>4. Cómo utilizamos tu información</h2>
+<p>Utilizamos la información personal que recopilamos para los siguientes propósitos:</p>
+<ul>
+    <li><strong>Proporcionar y mejorar nuestros Servicios:</strong> Para operar la plataforma Castle, procesar solicitudes, entregar el contenido de la MasterClass, conectar socios, enviar boletines y cumplir con tus solicitudes.</li>
+    <li><strong>Comunicaciones:</strong> Para enviarte actualizaciones sobre Castle, el lanzamiento de la plataforma, sesiones de MasterClass, eventos comunitarios y noticias relevantes sobre la riqueza de las mujeres, pero solo cuando hayas dado tu consentimiento o cuando tengamos un interés legítimo para hacerlo.</li>
+    <li><strong>Personalización:</strong> Para adaptar el contenido, las recomendaciones y la experiencia del Coach de Riqueza de IA a tu perfil, preferencias y objetivos financieros.</li>
+    <li><strong>Análisis e investigación:</strong> Para entender cómo los usuarios interactúan con nuestros Servicios, identificar tendencias, medir la efectividad de nuestras comunicaciones y mejorar nuestra plataforma.</li>
+    <li><strong>Marketing:</strong> Para enviar información promocional sobre los productos, características, eventos y ofertas de socios de Castle, sujeto a tus preferencias de consentimiento y derechos de exclusión aplicables.</li>
+    <li><strong>Seguridad y prevención del fraude:</strong> Para detectar, investigar y prevenir transacciones fraudulentas, abusos y otras actividades no autorizadas o perjudiciales.</li>
+    <li><strong>Cumplimiento legal:</strong> Para cumplir con las leyes, regulaciones y procesos legales aplicables, incluyendo responder a solicitudes legítimas de las autoridades públicas.</li>
+    <li><strong>Características de Tokens y Web3:</strong> Para gestionar tu participación en el ecosistema de tokens de Castle, incluyendo el seguimiento de las asignaciones de tokens, acuerdos de asociación y transacciones relacionadas.</li>
+    <li><strong>Operaciones comerciales:</strong> Para llevar a cabo operaciones comerciales internas, incluyendo auditorías, informes financieros y gobierno corporativo.</li>
+</ul>
+
+<h2>5. Base legal para el procesamiento (RGPD)</h2>
+<p>Si te encuentras en el Espacio Económico Europeo (EEE), el Reino Unido u otra jurisdicción con leyes de protección de datos similares, procesamos tus datos personales sobre las siguientes bases legales:</p>
+<ul>
+    <li><strong>Consentimiento (Artículo 6(1)(a) RGPD):</strong> Cuando nos has dado tu consentimiento explícito, por ejemplo, para enviarte comunicaciones de marketing, boletines o para utilizar cookies no esenciales.</li>
+    <li><strong>Ejecución de un contrato (Artículo 6(1)(b) RGPD):</strong> Cuando el procesamiento es necesario para cumplir con un contrato contigo o para tomar medidas a petición tuya antes de celebrar un contrato (por ejemplo, procesar tu solicitud de lista de espera o registro de MasterClass).</li>
+    <li><strong>Intereses legítimos (Artículo 6(1)(f) RGPD):</strong> Cuando el procesamiento es necesario para nuestros intereses legítimos o los de un tercero, siempre que dichos intereses no queden anulados por tus derechos e intereses. Esto incluye la seguridad de la plataforma, la prevención del fraude, el análisis, la mejora de nuestros servicios y fines administrativos internos.</li>
+    <li><strong>Obligación legal (Artículo 6(1)(c) RGPD):</strong> Cuando el procesamiento es necesario para el cumplimiento de una obligación legal a la que estamos sujetos.</li>
+</ul>
+<p>Puedes retirar tu consentimiento en cualquier momento cuando el procesamiento se base en el consentimiento, sin que ello afecte a la licitud del procesamiento realizado antes de la retirada. Para retirar tu consentimiento, ponte en contacto con nosotros en <a href="mailto:legal@buildyourcastle.ai">legal@buildyourcastle.ai</a>.</p>
+
+<h2>6. Cómo compartimos tu información</h2>
+<p>No vendemos tu información personal. Podemos compartir tu información en las siguientes circunstancias:</p>
+<ul>
+    <li><strong>Proveedores de servicios:</strong> Compartimos información con proveedores externos de confianza que realizan servicios en nuestro nombre, incluyendo envío de correos electrónicos, análisis, alojamiento, soporte al cliente y procesamiento de pagos. Estos proveedores están obligados contractualmente a proteger tu información y a utilizarla únicamente para los fines para los que fue divulgada.</li>
+    <li><strong>Entidades afiliadas:</strong> Podemos compartir información con la Fundación Unicoin y otras filiales corporativas, en la medida necesaria para operar y mejorar la plataforma Castle, y sujeto a los acuerdos de protección de datos adecuados.</li>
+    <li><strong>Participantes del programa de socios:</strong> Si solicitas convertirte en Socio de Castle (por ejemplo, como influencer, marca o experto), los aspectos relevantes de tu perfil pueden compartirse con nuestro equipo de asociaciones para fines de evaluación e incorporación.</li>
+    <li><strong>Transferencias comerciales:</strong> Si Castle participa en una fusión, adquisición, reestructuración, venta de activos u otra transacción corporativa, tu información puede ser transferida como parte de esa transacción, sujeto al compromiso del adquirente de respetar esta Política de Privacidad o de notificarte cualquier cambio sustancial.</li>
+    <li><strong>Requisitos legales:</strong> Podemos divulgar tu información si la ley, una orden judicial o una autoridad gubernamental así lo requieren, o si creemos de buena fe que dicha divulgación es necesaria para proteger nuestros derechos, los derechos de otros o para prevenir el fraude o daños.</li>
+    <li><strong>Con tu consentimiento:</strong> Podemos compartir tu información para otros fines con tu consentimiento explícito.</li>
+</ul>
+
+<h2>7. Transferencias internacionales de datos</h2>
+<p>Castle opera desde los Estados Unidos y atiende a usuarios de todo el mundo, incluidos los del Espacio Económico Europeo, el Reino Unido, América Latina y otras regiones. Cuando transferimos datos personales del EEE o del Reino Unido a países que no se reconoce que proporcionen un nivel adecuado de protección (incluidos los Estados Unidos), implementamos las salvaguardas adecuadas, como las Cláusulas Contractuales Tipo aprobadas por la Comisión Europea o la Oficina del Comisionado de Información del Reino Unido (ICO).</p>
+<p>Al utilizar nuestros Servicios, reconoces que tu información personal puede ser transferida y procesada en los Estados Unidos o en otros países donde las leyes de privacidad pueden diferir de las de tu país de residencia.</p>
+
+<h2>8. Retención de datos</h2>
+<p>Retenemos la información personal durante el tiempo que sea necesario para cumplir con los fines para los que fue recopilada, incluso para cumplir con los requisitos legales, contables o de presentación de informes, y para resolver disputas y hacer cumplir nuestros acuerdos.</p>
+<p>Cuando tu información ya no sea necesaria, la eliminaremos de forma segura o la anonimizaremos. Si la eliminación no es posible de inmediato (por ejemplo, porque la información se encuentra en archivos de copia de seguridad), la aislaremos de cualquier procesamiento posterior hasta que sea posible su eliminación.</p>
+
+<h2>9. Tus derechos de privacidad</h2>
+<p>Dependiendo de tu ubicación, puedes tener los siguientes derechos con respecto a tu información personal:</p>
+
+<h3>9.1 Derechos bajo el RGPD (Usuarios del EEE y del Reino Unido)</h3>
+<p>Si te encuentras en el EEE o en el Reino Unido, tienes los siguientes derechos bajo el RGPD o el RGPD del Reino Unido: Derecho de acceso, Derecho de rectificación, Derecho de supresión ("Derecho al olvido"), Derecho a la limitación del procesamiento, Derecho a la portabilidad de los datos, Derecho de oposición, Derecho a retirar el consentimiento, y el Derecho a presentar una reclamación ante tu autoridad nacional de protección de datos (por ejemplo, la AEPD española o la ICO del Reino Unido).</p>
+
+<h3>9.2 Derechos bajo la CCPA/CPRA (Residentes de California)</h3>
+<p>Si eres residente de California, la Ley de Privacidad del Consumidor de California (CCPA), en su versión modificada por la Ley de Derechos de Privacidad de California (CPRA), te otorga los siguientes derechos: Derecho a saber, Derecho a eliminar, Derecho a corregir, Derecho a excluirte de la venta o el intercambio, Derecho a limitar el uso de información personal confidencial, y el Derecho a la no discriminación.</p>
+
+<h3>9.3 Ejercicio de tus derechos</h3>
+<p>Para ejercer cualquiera de los derechos descritos en esta Sección, ponte en contacto con nosotros por correo electrónico en <a href="mailto:legal@buildyourcastle.ai">legal@buildyourcastle.ai</a>. Es posible que te solicitemos que verifiques tu identidad antes de procesar tu solicitud. Responderemos dentro de los plazos exigidos por la ley aplicable.</p>
+
+<h2>10. Cookies y tecnologías de seguimiento</h2>
+<p>Utilizamos cookies y tecnologías de seguimiento similares para mejorar tu experiencia en nuestros Servicios. Para obtener información detallada sobre los tipos de cookies que utilizamos, sus fines y cómo gestionar tus preferencias de cookies, consulta nuestra Política de Cookies disponible en <a href="cookie-policy_es.html">buildyourcastle.ai/cookie-policy</a>.</p>
+
+<h2>11. Privacidad de los niños</h2>
+<p>Los Servicios de Castle están destinados a adultos mayores de 18 años. No recopilamos a sabiendas información personal de personas menores de 18 años. Si eres menor de 18 años, no utilices nuestros Servicios ni nos envíes información personal. Si nos percatamos de que hemos recopilado inadvertidamente información personal de un menor de 18 años, tomaremos medidas para eliminar esa información lo antes posible.</p>
+
+<h2>12. Funciones de Inteligencia Artificial</h2>
+<p>La plataforma de Castle incorpora tecnologías de inteligencia artificial, incluido un Coach de Dinero y Riqueza impulsado por IA. Cuando interactúas con funciones impulsadas por IA, procesamos la información que proporcionas (como preguntas, objetivos y respuestas) para generar orientación y recomendaciones personalizadas.</p>
+<p>Debes tener en cuenta que:</p>
+<ul>
+    <li>Las respuestas generadas por IA son solo para fines informativos y educativos y no constituyen asesoramiento financiero, de inversión, legal o profesional.</li>
+    <li>Los resultados de la IA pueden no ser siempre precisos, completos o adecuados para tus circunstancias específicas.</li>
+    <li>Tus interacciones con las funciones de IA pueden ser revisadas por nuestro equipo para mejorar el rendimiento y la seguridad del modelo, sujeto a las obligaciones de confidencialidad aplicables.</li>
+</ul>
+<p>Castle no es un asesor de inversiones registrado, un agente de bolsa o un planificador financiero. Nada en las funciones de IA ni en ningún otro lugar de la plataforma debe interpretarse como asesoramiento financiero o de inversión personalizado.</p>
+
+<h2>13. Datos relacionados con Web3 y Tokens</h2>
+<p>Castle está desarrollando un ecosistema impulsado por Web3 que incluye tokens de Castle y características de tokenización para socios y miembros de la comunidad. En relación con estas características, podemos recopilar direcciones de billeteras digitales, información de asignación de tokens, datos de interacción de contratos inteligentes e información de verificación de identidad (KYC/AML) requerida por la ley.</p>
+<p>Las transacciones en blockchain son inherentemente públicas e inmutables. La información registrada en una blockchain pública puede no ser borrable o modificable. Los tokens de Castle no son valores ni productos de inversión. La participación en el ecosistema de tokens implica riesgos; revisa todas las divulgaciones aplicables antes de participar.</p>
+
+<h2>14. Enlaces y servicios de terceros</h2>
+<p>Nuestros Servicios pueden contener enlaces a sitios web de terceros, plataformas de redes sociales y servicios de socios, incluidos LinkedIn, Instagram, YouTube, X (Twitter), el sitio web de la Fundación Unicoin y medios de comunicación. Esta Política de Privacidad no se aplica a esos servicios de terceros. No somos responsables del contenido, las prácticas de privacidad o el manejo de datos de sitios web o servicios de terceros.</p>
+
+<h2>15. Seguridad</h2>
+<p>Implementamos medidas de seguridad administrativas, técnicas y físicas comercialmente razonables para proteger tu información personal contra el acceso, la divulgación, la alteración o la destrucción no autorizados. Sin embargo, ningún método de transmisión a través de Internet o método de almacenamiento electrónico es completamente seguro, y no podemos garantizar su seguridad absoluta.</p>
+
+<h2>16. Cambios en esta Política de Privacidad</h2>
+<p>Pueden actualizar esta Política de Privacidad de vez en cuando para reflejar cambios en nuestras prácticas, tecnología, requisitos legales o por otras razones operativas. Cuando realicemos cambios significativos, actualizaremos la fecha de "Última actualización" en la parte superior de esta política y, cuando sea apropiado, te lo notificaremos por correo electrónico o mediante un aviso destacado en nuestro Sitio. Tu uso continuado de nuestros Servicios después de cualquier actualización constituye tu aceptación de la Política de Privacidad revisada.</p>
+
+<h2>17. Representante en el EEE/Reino Unido y Autoridad de Control</h2>
+<p>Si te encuentras en el EEE o en el Reino Unido y tienes inquietudes sobre nuestras prácticas de procesamiento de datos que no hayamos podido resolver a tu satisfacción, tienes derecho a presentar una reclamación ante la autoridad de control de protección de datos correspondiente en tu país (por ejemplo, la AEPD española o la ICO del Reino Unido).</p>
+
+<h2>18. Contacto</h2>
+<p>Si tienes alguna pregunta, inquietud o solicitud con respecto a esta Política de Privacidad o a nuestras prácticas de privacidad, ponte en contacto con nosotros en:</p>
+<p class="contact-details">
+    <strong>Build Your Castle, Inc.</strong><br>
+    A/A: Equipo Legal y de Privacidad<br>
+    Correo electrónico: <a href="mailto:legal@buildyourcastle.ai">legal@buildyourcastle.ai</a><br>
+    Sitio web: <a href="https://buildyourcastle.ai">buildyourcastle.ai</a>
+</p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand-col">
+                    <img src="./public/images/common/logo-color.svg?v=4" alt="Castle" class="footer-brand" style="height: 48px; object-fit: contain;">
+                    <p style="margin-bottom: 20px;">Castle es el Sistema Operativo de la <span style="color: #A03FA3;">Riqueza</span> Femenina.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/buildyourcastle.ai/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="https://www.linkedin.com/company/buildyourcastle/about/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="https://www.youtube.com/@BuildYourCastle_ai" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <a href="https://x.com/BuildYourCastle" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explorar</h4>
+                    <a href="masterclass_es.html">MasterClass</a>
+                    <a href="programa_es.html">Reset de Bienestar y Riqueza</a>
+                    <a href="partners_es.html">Partners</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Compañía</h4>
+                    <a href="about_es.html">Somos Castle</a>
+                    <a href="contact_es.html">Contáctanos</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="privacy-policy_es.html">Política de Privacidad</a>
+                    <a href="terms-of-service_es.html">Términos de Servicio</a>
+                    <a href="cookie-policy_es.html">Política de Cookies</a>
+                </div>
+            </div>
+            
+            <div class="footer-disclaimer" style="text-align: center; font-size: 11px; color: #6B7280; margin-bottom: 15px;">
+                Las imágenes utilizadas en este sitio fueron creadas o intervenidas con IA y tienen fines únicamente ilustrativos.
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Castle. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+<script id="title-dots">
+(function(){
+  var PURPLE='#A03FA3',TEAL='#2F9E94';
+  function isPurple(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(!m)return false;var r=+m[1],g=+m[2],b=+m[3];return r>g+30&&b>g+30&&Math.abs(r-b)<90;}
+  var SMALL=/^(a|an|the|and|but|or|nor|for|of|to|in|on|at|by|with|from|as|via|into|de|del|la|las|el|los|lo|le|un|una|unos|unas|y|e|o|u|al|en|con|por|para|sin|tu|tus|su|sus|mi|mis|que|se|te|me|nos|les|le|with|than|that|si|ni)$/i;
+  var CLITIC=/^(te|me|nos|les|le|es)$/i;
+  function titleCase(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,first=!(el.tagName==='SPAN'&&el.previousElementSibling&&getComputedStyle(el).display==='block'&&/^(la|el|los|las|de|del|que|con|y|and|that|of|the)\b/i.test(el.textContent.trim()));
+    while((n=w.nextNode())){
+      if(!n.nodeValue.trim())continue;
+      n.nodeValue=n.nodeValue.replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*/g,function(word,off){
+        var isFirst=first&&off===n.nodeValue.search(/[A-Za-zÀ-ÿ]/);
+        first=false;
+        var c=word.charAt(0);
+        if(!isFirst&&CLITIC.test(word))return word.toLowerCase();
+        if(c!==c.toLowerCase())return word;
+        if(!isFirst&&SMALL.test(word))return word;
+        return c.toUpperCase()+word.slice(1);
+      });
+    }
+    /* última palabra de la frase: se escribe con mayúscula aunque sea pronombre/conector corto (p. ej. "Castle Cambia Eso.") */
+    var w2=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n2,last=null;
+    while((n2=w2.nextNode())){if(/[A-Za-zÀ-ÿ]/.test(n2.nodeValue))last=n2;}
+    if(last){last.nodeValue=last.nodeValue.replace(/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*)([^A-Za-zÀ-ÿ]*)$/,function(m,wd,rest){return wd.charAt(0).toUpperCase()+wd.slice(1)+rest;});}
+  }
+
+  function dotViolet(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return (m&&+m[1]>235&&+m[2]>235&&+m[3]>235)?'#B85AB8':'#A03FA3';}
+  function onPhoto(el){var a=el;while(a&&a!==document.documentElement){var bi=getComputedStyle(a).backgroundImage;if(bi&&bi!=='none'&&/url\(/.test(bi))return true;if(a.classList&&(a.classList.contains('hero')))return true;a=a.parentElement;}return false;}
+  function lilacOnDark(){
+    document.querySelectorAll('body *').forEach(function(e){
+      if(e.children.length&&!e.classList.contains('highlight'))return;
+      var cs=getComputedStyle(e);
+      if(cs.color==='rgb(160, 63, 163)'&&e.textContent.trim()&&onPhoto(e)){e.style.setProperty('color','#B85AB8','important');}
+    });
+  }
+  function bgOf(el){var a=el;while(a&&a!==document.documentElement){var b=getComputedStyle(a).backgroundColor;if(b&&!/rgba\(0, 0, 0, 0\)|transparent/.test(b))return b;a=a.parentElement;}return '';}
+  function mk(color){var s=document.createElement('span');s.className='title-dot';s.textContent='.';s.style.setProperty('color',color,'important');s.style.setProperty('-webkit-text-fill-color',color,'important');return s;}
+  function run(){
+    var sel='h1,h2,h3,h4,div[style*="Cal Sans"],p[style*="Cal Sans"],span[style*="display: block"][style*="Cal Sans"]';
+    document.querySelectorAll(sel).forEach(function(el){
+      if(el.dataset.dot||el.closest('footer,.blog-title,.blog-section,nav,header')||el.matches('.blog-title'))return;
+      if(el.querySelector('h1,h2,h3,h4'))return;
+      titleCase(el);
+      var full=el.textContent.replace(/\s+/g,' ').trim();
+      if(/^(this is (not \(just\) )?about|bring what makes you powerful|no se trata \(solo\) de|se trata de|trae lo que te hace poderosa)/i.test(full)&&full.length<60)return;
+      var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+      while((n=w.nextNode())){if(n.nodeValue.trim())nodes.push(n);}
+      if(!nodes.length)return;
+      var last=nodes[nodes.length-1],lt=last.nodeValue.replace(/\s+$/,''),lch=lt.slice(-1);
+      if(/[?!:,;]/.test(lch))return;
+      el.dataset.dot='1';
+      // 1) find existing periods that end a word (not ellipsis / decimals / abbreviations like "S.A.")
+      var found=[];
+      nodes.forEach(function(nd){
+        var s=nd.nodeValue,re=/([A-Za-zÀ-ÿ0-9\)'’"”])\.(?=\s|$)/g,m;
+        while((m=re.exec(s))){found.push({node:nd,idx:m.index+1});}
+      });
+      var needFinal=lch!=='.';
+      var total=found.length+(needFinal?1:0);
+      var bg=isPurple(bgOf(el))||/^(live masterclass series|serie masterclass en vivo)/i.test(full);
+      // 2) decide colors
+      function colorFor(i,textColor){
+        if(total>=2&&!bg)return i%2===0?TEAL:dotViolet(textColor);
+        return (isPurple(textColor)||bg||el.querySelector('[style*="A03FA3"],[style*="a03fa3"],.highlight'))?TEAL:dotViolet(textColor);
+      }
+      // 3) rebuild each text node with its periods wrapped
+      var byNode=[];
+      found.forEach(function(f,i){var e=null;for(var q=0;q<byNode.length;q++){if(byNode[q].node===f.node)e=byNode[q];}if(!e){e={node:f.node,list:[]};byNode.push(e);}e.list.push({idx:f.idx,i:i});});
+      byNode.forEach(function(e){
+        var nd=e.node,s=nd.nodeValue,par=nd.parentNode;
+        var tc=getComputedStyle(par).color;
+        var frag=document.createDocumentFragment(),pos=0;
+        e.list.forEach(function(it){
+          frag.appendChild(document.createTextNode(s.slice(pos,it.idx)));
+          frag.appendChild(mk(colorFor(it.i,tc)));
+          pos=it.idx+1;
+        });
+        frag.appendChild(document.createTextNode(s.slice(pos)));
+        if(/flex|grid/.test(getComputedStyle(par).display)){var wrap=document.createElement('span');wrap.appendChild(frag);par.replaceChild(wrap,nd);}
+        else par.replaceChild(frag,nd);
+      });
+      if(needFinal){
+        var w3=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),x;last=null;
+        while((x=w3.nextNode())){if(x.nodeValue.trim())last=x;}
+        lt=last.nodeValue.replace(/\s+$/,'');
+        var tc2=getComputedStyle(last.parentElement).color;
+        var dot2=mk(colorFor(found.length,tc2));
+        var tail2=last.nodeValue.slice(lt.length);
+        var par2=last.parentNode;
+        if(/flex|grid/.test(getComputedStyle(par2).display)){var w2=document.createElement('span');par2.insertBefore(w2,last);w2.appendChild(last);par2=w2;}
+        last.nodeValue=lt;
+        par2.insertBefore(dot2,last.nextSibling);
+        if(tail2)par2.insertBefore(document.createTextNode(tail2),dot2.nextSibling);
+      }
+    });
+  }
+  function all(){run();lilacOnDark();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+})();
+</script>
+<script id="no-widow-js">
+(function(){
+  function glue(v,k){var parts=v.split(/(\s+)/),idx=[],i;for(i=parts.length-1;i>=0&&idx.length<k;i--){if(/\S/.test(parts[i]))idx.push(i);}
+    if(idx.length<k)return v;var lo=idx[idx.length-1];for(i=lo+1;i<=idx[0];i++){if(/^\s+$/.test(parts[i]))parts[i]='\u00A0';}return parts.join('');}
+  function fix(){
+    document.querySelectorAll('p,li,.team-role').forEach(function(e){
+      if(e.closest('footer'))return;
+      var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,nodes=[];
+      while(n=w.nextNode()){if(/\S/.test(n.nodeValue))nodes.push(n);}
+      nodes.forEach(function(t,i){
+        var nx=t.nextSibling;while(nx&&nx.nodeType===3&&!/\S/.test(nx.nodeValue))nx=nx.nextSibling;
+        var endsLine=(i===nodes.length-1)||(nx&&nx.nodeName==='BR');
+        if(!endsLine)return;
+        var words=t.nodeValue.trim().split(/\s+/).length;
+        if(words>=5)t.nodeValue=glue(t.nodeValue,3);
+      });
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+  window.addEventListener('load',function(){fix();setTimeout(fix,300)});setTimeout(fix,800);setTimeout(fix,1600);
+})();
+</script>
+<script src="./feedback.js" defer></script>
+</body>
+</html>

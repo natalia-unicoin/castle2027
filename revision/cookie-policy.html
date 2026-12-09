@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castle | Own Your Wealth. Own Your Future.</title>
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://buildyourcastle.ai/">
+    <meta property="og:title" content="Castle | Own Your Wealth. Own Your Future.">
+    <meta property="og:description" content="The AI-powered platform helping Women build Wealth, invest with confidence, and earn rewards for financial progress.">
+    <meta property="og:image" content="https://buildyourcastle.ai/public/images/common/hero-bg.jpg?v=5">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://buildyourcastle.ai/">
+    <meta name="twitter:title" content="Castle | Own Your Wealth. Own Your Future.">
+    <meta name="twitter:description" content="The AI-powered platform helping Women build Wealth, invest with confidence, and earn rewards for financial progress.">
+    <meta name="twitter:image" content="https://buildyourcastle.ai/public/images/common/hero-bg.jpg?v=5">
+
+    <link rel="icon" href="./public/images/common/favicon.png?v=10" type="image/png">
+    <link rel="shortcut icon" href="./public/images/common/favicon.png?v=10">
+    <link rel="apple-touch-icon" href="./public/images/common/favicon.png?v=10">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 16px clamp(30px, 5vw, 100px);
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            z-index: 100; border-bottom: 1px solid #E5E7EB; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .header-logo img { height: 32px; width: auto; object-fit: contain; transition: transform 0.3s; }
+        .header-logo:hover img { transform: scale(1.05); }
+        
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-links a { color: #1A1A1A; text-decoration: none; font-size: 15px; font-weight: 700; font-family: 'Inter', sans-serif; transition: color 0.2s;  letter-spacing: 1px; }
+        .nav-links a:hover { color: #A03FA3; }
+        
+        .header-actions { display: flex; align-items: center; gap: 24px; }
+        .lang-select { 
+            background-color: transparent; border: 1px solid #E5E7EB; font-family: 'Inter', sans-serif;
+            background-repeat: no-repeat; background-position: right 4px center; background-size: 16px;
+            -webkit-appearance: none; appearance: none;
+            font-weight: 700; font-size: 14px; color: #1A1A1A !important; cursor: pointer; outline: none; padding: 4px 24px 4px 8px; border-radius: 4px;
+        }
+        .lang-select option { color: #1A1A1A; }
+        .btn-nav {
+            background: rgba(17,17,17,0.05); color: #1A1A1A; border: 1px solid rgba(17,17,17,0.1);
+            padding: 10px 24px; border-radius: 5px; font-size: 12px; font-weight: 700; 
+            text-decoration: none; transition: all 0.3s; font-family: 'Inter', sans-serif;
+            letter-spacing: 1px; white-space: nowrap; 
+        }
+        .btn-nav:hover { background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A; }
+
+        @media(max-width: 768px){
+            .desktop-only { display: none !important; }
+        }
+
+        /* Legal Content */
+        .legal-container {
+            max-width: 900px;
+            margin: 120px auto 80px auto;
+            padding: 0 24px;
+        }
+        .legal-container h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        .legal-container h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #A03FA3;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #F3F4F6;
+            padding-bottom: 8px;
+        }
+        .legal-container h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        .legal-container p {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .legal-container ul {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+        .legal-container li {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .legal-container a {
+            color: #A03FA3;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .legal-container a:hover {
+            text-decoration: underline;
+        }
+        .last-updated {
+            font-size: 14px;
+            color: #6B7280 !important;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        .contact-details {
+            background: #F9FAFB;
+            border-left: 4px solid #A03FA3;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+            color: #4B5563;
+        }
+
+        /* Table Styling */
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 15px;
+            text-align: left;
+        }
+        .legal-table th, .legal-table td {
+            padding: 14px 16px;
+            border: 1px solid #E5E7EB;
+        }
+        .legal-table th {
+            background-color: #F9FAFB;
+            font-weight: 700;
+            color: #1A1A1A;
+        }
+        .legal-table td code {
+            background-color: #F3F4F6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        @media(max-width: 600px){
+            .legal-table, .legal-table tbody, .legal-table tr, .legal-table td, .legal-table th {
+                display: block;
+                width: 100%;
+            }
+            .legal-table tr {
+                margin-bottom: 15px;
+                border: 1px solid #E5E7EB;
+            }
+            .legal-table td, .legal-table th {
+                border: none;
+                border-bottom: 1px solid #F3F4F6;
+            }
+            .legal-table th {
+                display: none;
+            }
+            .legal-table td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                display: block;
+                margin-bottom: 4px;
+            }
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #111111;
+            color: #FFFFFF;
+            padding: 80px 4vw 40px 4vw;
+            font-family: 'Inter', sans-serif;
+        }
+        .site-footer .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        .footer-logo {
+            height: 32px;
+            margin-bottom: 20px;
+        }
+        .footer-brand p {
+            color: #9CA3AF;
+            font-size: 15px;
+            max-width: 250px;
+            line-height: 1.5;
+        }
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #FFFFFF;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .footer-col a {
+            display: block;
+            color: #9CA3AF;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: #FFFFFF;
+        }
+        .footer-bottom {
+            border-top: 1px solid #1F2937;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #9CA3AF;
+        }
+    </style>
+<style>@font-face{font-family:'Cal Sans';src:url('./public/fonts/cal-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}</style>
+<style id="titles-calsans">
+h1,h2,h3,h4,.hero-title,.section-title,.section-heading,.blog-title,.partner-card-title{font-family:'Cal Sans','Inter',sans-serif!important;font-weight:400!important;}
+h1 *,h2 *,h3 *,h4 *,.hero-title *,.section-title *,.section-heading *{font-family:'Cal Sans','Inter',sans-serif!important;font-weight:400!important;}
+</style>
+<style id="btn-modern">
+.btn,.btn-large,.final-btn,.subscribe-btn,.btn-video,button[type="submit"],#cookie-banner button,a[style*="border-radius: 50px"],button[style*="border-radius: 50px"],a[style*="border-radius:50px"],button[style*="border-radius:50px"]{
+  text-transform:uppercase!important;font-weight:700!important;font-size:14px!important;letter-spacing:0.08em!important;
+  padding:16px 34px!important;min-height:52px;line-height:1.2!important;border-radius:999px!important;box-sizing:border-box;
+}
+</style>
+<style id="legibility">
+/* 1. Títulos: espaciado normal entre letras */
+h1,h2,h3,h4,.hero-title,.section-title,.section-heading,.blog-title,.partner-card-title,[style*="Cal Sans"],.pillar-card h3,.partner-card-title,.diff-card h3,.manifesto-card h3,.title-dot{letter-spacing:-0.1px!important;word-spacing:0.1em!important;}
+h1,.hero-title{letter-spacing:0!important;}
+/* 3. Texto sobre fotos: más contraste y tamaño */
+.pillar-card>div[style*="linear-gradient"],.partner-card>div[style*="linear-gradient"],.diff-card>div[style*="linear-gradient"],.manifesto-card>div[style*="linear-gradient"]{background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.05) 75%)!important;}
+.pillar-card>div[style*="linear-gradient"]{background:linear-gradient(to bottom,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 42%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.35) 100%)!important;}
+.pillar-card p,.diff-card p,.manifesto-card p{font-size:16px!important;line-height:1.45!important;}
+.pillar-card h3,.diff-card h3,.manifesto-card h3{text-shadow:0 1px 8px rgba(0,0,0,.45);}
+</style>
+<style id="no-widows">
+p{text-wrap:pretty}
+[data-unzoom],[data-sub2],.section-heading,.section-title,.h2-unify,h1,h2,.hero-subtitle,.section-subtitle p{text-wrap:balance}
+</style>
+<style id="footer-unify">
+/* Footer */
+        .site-footer {color:#1A1A1A; background-color: #FFFFFF; padding: 80px 0 40px; border-top: 1px solid #E5E7EB; font-family: 'Inter', sans-serif; }
+        .footer-top { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; }
+        @media(min-width: 768px){ .footer-top { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+        .brand-col { max-width: 350px; }
+        .footer-brand { height: 28px; margin-bottom: 24px; }
+        .brand-col p { font-size: 14px; color: #2A2A2A; line-height: 1.6; margin-bottom: 24px; }
+        .social-links { display: flex; gap: 20px; align-items: center; }
+        .footer-col .social-links a { color: #1A1A1A; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
+        .footer-col .social-links a:hover { opacity: 0.5; }
+        
+        .footer-col h4 { font-size: 15px; font-weight: 700; color: #1A1A1A; margin-bottom: 20px; font-family: 'Inter', sans-serif; letter-spacing: 0px;; }
+        .footer-col a { display: block; font-size: 14px; color: #2A2A2A; text-decoration: none; margin-bottom: 16px; transition: color 0.2s; }
+        .footer-col a:hover { color: #A03FA3; }
+
+        .footer-middle { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 40px 0; border-top: 1px solid #F3F4F6; border-bottom: 1px solid #F3F4F6; font-size: 11px; font-weight: 700; color: #6B7280; letter-spacing: 2px; margin-bottom: var(--spacer-30); text-align: center; }
+        .footer-middle span { flex-grow: 1; }
+        .footer-middle .divider { flex-grow: 0; color: #E5E7EB; font-weight: 300; }
+        @media(max-width: 768px){ .footer-middle { flex-direction: column; gap: 16px; } .footer-middle .divider { display: none; } }
+        
+        .footer-bottom { text-align: center; font-size: 12px; color: #6B7280; }
+.site-footer .container{max-width:1400px;margin:0 auto}
+</style>
+<style id="bajada-width">p[data-unzoom],p[data-sub2],div[data-unzoom]{text-wrap:pretty!important}@media(min-width:900px){p[data-unzoom],p[data-sub2],div[data-unzoom]{max-width:1100px!important;margin-left:auto!important;margin-right:auto!important}}</style>
+<style id="btn-std">.btn.btn-video{padding:14px 32px!important}.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{box-sizing:border-box!important;min-height:52px!important;padding:16px 34px!important;font-size:14px!important;line-height:20px!important;font-weight:700!important;letter-spacing:1.12px!important;text-transform:uppercase!important;font-family:Inter,sans-serif!important;border-radius:999px!important}@media(max-width:768px){.btn,.btn-large,.cta-reset,.final-btn,.subscribe-btn,.waitlist-submit{padding:16px 24px!important}}</style>
+<style id="mob-fix">@media(max-width:768px){.btn-nav{display:none!important}}main a,article a,.container a,li a{overflow-wrap:anywhere}</style></head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="header-logo">
+            <img src="./public/images/common/logo-color.svg?v=4" alt="Castle Logo">
+        </a>
+        <nav class="nav-links desktop-only">
+            
+            <a href="about.html">ABOUT</a>
+            <a href="partners.html">PARTNERS</a>
+            <a href="masterclass.html">MASTERCLASS</a>
+            <a href="contact.html">CONTACT</a>
+        
+        </nav>
+        <div class="header-actions">
+            <select class="lang-select" onchange="location = this.value;" style="color: #1A1A1A !important; border-color: #E5E7EB; background-image: url('data:image/svg+xml;utf8,<svg fill='#1A1A1A' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>');">
+                <option value="cookie-policy.html" selected>EN</option>
+                <option value="cookie-policy_es.html">ES</option>
+            </select>
+            <a href="index.html" class="btn-nav">ENTER APP</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="legal-container">
+        
+<h1>Cookie Policy</h1>
+<p class="last-updated">Effective Date: May 25, 2026 | Last Updated: May 25, 2026</p>
+
+<h2>1. Introduction</h2>
+<p>This Cookie Policy explains how Build Your Castle, Inc., doing business as "Castle" ("Castle," "we," "us," or "our"), uses cookies and similar tracking technologies on our website at <a href="https://buildyourcastle.ai">buildyourcastle.ai</a> and our associated digital services (collectively, the "Site").</p>
+<p>By continuing to use our Site, you consent to our use of cookies in accordance with this Cookie Policy, unless you have adjusted your browser settings to refuse cookies. You can manage your cookie preferences at any time as described in Section 6 below.</p>
+<p>This Cookie Policy should be read together with our Privacy Policy, which provides additional information about our data practices.</p>
+
+<h2>2. What Are Cookies?</h2>
+<p>Cookies are small text files placed on your device (computer, tablet, or smartphone) when you visit a website. They are widely used to make websites work more efficiently, to remember your preferences, and to provide information to website owners about how their sites are being used.</p>
+<p>Cookies can be:</p>
+<ul>
+    <li><strong>Session cookies:</strong> Temporary cookies that are deleted when you close your browser. They help the site function during your visit.</li>
+    <li><strong>Persistent cookies:</strong> Cookies that remain on your device for a set period of time or until you delete them. They are used to remember you and your preferences on return visits.</li>
+    <li><strong>First-party cookies:</strong> Cookies set directly by Castle when you visit our Site.</li>
+    <li><strong>Third-party cookies:</strong> Cookies set by external parties (such as analytics or advertising providers) when you visit our Site.</li>
+</ul>
+<p>We also use similar technologies such as pixel tags, web beacons, and local storage objects. This Cookie Policy refers to all such technologies collectively as 'cookies.'</p>
+
+<h2>3. Why We Use Cookies</h2>
+<p>We use cookies to:</p>
+<ul>
+    <li>Make our Site work properly and securely;</li>
+    <li>Remember your language preference (English or Spanish);</li>
+    <li>Remember your cookie consent choices;</li>
+    <li>Understand how visitors use our Site and which pages are most popular;</li>
+    <li>Measure the effectiveness of our communications and marketing campaigns;</li>
+    <li>Personalize your experience and show you content relevant to your interests;</li>
+    <li>Prevent fraud and improve security; and</li>
+    <li>Improve our Services over time based on usage data.</li>
+</ul>
+
+<h2>4. Types of Cookies We Use</h2>
+<p>We organize our cookies into four categories:</p>
+
+<h3>4.1 Strictly Necessary Cookies</h3>
+<p>These cookies are essential for the Site to function and cannot be switched off in our systems. They are set in response to actions you take, such as setting your cookie preferences, filling in forms, or logging in. Without these cookies, our Site cannot function properly.</p>
+
+<table class="legal-table">
+    <thead>
+        <tr>
+            <th>Cookie Name / Type</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>castle_cookie_consent</code></td>
+            <td>Stores your cookie consent preferences so we do not ask you again on each visit.</td>
+            <td>12 months</td>
+        </tr>
+        <tr>
+            <td><code>castle_lang</code></td>
+            <td>Remembers your selected language (English or Spanish).</td>
+            <td>12 months</td>
+        </tr>
+        <tr>
+            <td><code>castle_session</code></td>
+            <td>Maintains your session while you navigate the Site.</td>
+            <td>Session</td>
+        </tr>
+        <tr>
+            <td><code>CSRF token</code></td>
+            <td>Prevents cross-site request forgery attacks on form submissions.</td>
+            <td>Session</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>4.2 Functional Cookies</h3>
+<p>These cookies enable enhanced functionality and personalization. They may be set by us or by third-party providers whose services we use. If you disable these cookies, some or all of these features may not work properly.</p>
+
+<table class="legal-table">
+    <thead>
+        <tr>
+            <th>Cookie Name / Type</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>castle_pref</code></td>
+            <td>Remembers your form progress and preferences (e.g., interest selections on the partner form).</td>
+            <td>30 days</td>
+        </tr>
+        <tr>
+            <td><code>castle_waitlist_ref</code></td>
+            <td>Tracks referral source for waitlist sign-ups to attribute new users correctly.</td>
+            <td>30 days</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>4.3 Analytics and Performance Cookies</h3>
+<p>These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our Site. They help us understand which pages are most and least popular and see how visitors move around the Site. All information these cookies collect is aggregated and therefore anonymous.</p>
+
+<table class="legal-table">
+    <thead>
+        <tr>
+            <th>Cookie Name / Type</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>_ga</code>, <code>_ga_[ID]</code></td>
+            <td>Google Analytics: distinguishes users and tracks page views, session duration, and traffic sources.</td>
+            <td>2 years / 1 year</td>
+        </tr>
+        <tr>
+            <td><code>_gid</code></td>
+            <td>Google Analytics: distinguishes users on a per-day basis.</td>
+            <td>24 hours</td>
+        </tr>
+        <tr>
+            <td><code>_gat</code></td>
+            <td>Google Analytics: throttles request rate.</td>
+            <td>1 minute</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>Google Analytics is provided by Google LLC. Google processes analytics data on our behalf and may transfer data to the United States. For more information, see Google's Privacy Policy at <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>. You may opt out of Google Analytics by visiting <a href="https://tools.google.com/dlpage/gaoptout" target="_blank">tools.google.com/dlpage/gaoptout</a>.</p>
+
+<h3>4.4 Marketing and Targeting Cookies</h3>
+<p>These cookies may be set through our Site by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant advertisements on other sites. They do not store directly personal information, but are based on uniquely identifying your browser and internet device. If you disable these cookies, you will experience less targeted advertising.</p>
+
+<table class="legal-table">
+    <thead>
+        <tr>
+            <th>Cookie Name / Type</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>Meta Pixel (_fbp)</code></td>
+            <td>Meta (Facebook/Instagram) Pixel: tracks conversions, ad performance, and builds audiences for marketing.</td>
+            <td>3 months</td>
+        </tr>
+        <tr>
+            <td><code>LinkedIn Insight Tag</code></td>
+            <td>LinkedIn analytics and conversion tracking for marketing campaigns.</td>
+            <td>6 months / 30 days</td>
+        </tr>
+        <tr>
+            <td><code>_gcl_au</code></td>
+            <td>Google Ads conversion tracking cookie.</td>
+            <td>3 months</td>
+        </tr>
+    </tbody>
+</table>
+
+<p><em>Note: We will only deploy marketing cookies with your prior consent, as required by applicable law (e.g., the EU ePrivacy Directive and GDPR).</em></p>
+
+<h2>5. Third-Party Cookies and Services</h2>
+<p>Certain third-party services embedded in our Site may place their own cookies on your device. These include:</p>
+<ul>
+    <li><strong>Social Media Buttons and Embeds:</strong> Social sharing buttons or embedded content from Instagram, LinkedIn, YouTube, and X (Twitter) may set cookies when you interact with those features. These cookies are subject to the privacy policies of the respective platforms.</li>
+    <li><strong>Newsletter Provider:</strong> Our email newsletter service provider may use cookies or tracking pixels in newsletter emails to measure open rates and click-through rates.</li>
+    <li><strong>Embedded Forms:</strong> Third-party form or survey tools embedded in our Site may set functional cookies to maintain form state.</li>
+</ul>
+<p>We do not control these third-party cookies. Please refer to the relevant third-party's privacy and cookie policy for more information.</p>
+
+<h2>6. How to Manage Your Cookie Preferences</h2>
+<p>You have several options for managing cookies:</p>
+
+<h3>6.1 Cookie Consent Banner</h3>
+<p>When you first visit our Site, you will be presented with a cookie consent banner that allows you to accept or customize your cookie preferences. You can change your preferences at any time by clicking the cookie settings link in the footer of our Site.</p>
+
+<h3>6.2 Browser Settings</h3>
+<p>Most web browsers allow you to control cookies through their settings. You can typically:</p>
+<ul>
+    <li>View what cookies are stored on your device and delete them individually or in bulk;</li>
+    <li>Block third-party cookies;</li>
+    <li>Block all cookies from specific sites; and</li>
+    <li>Block all cookies from being set.</li>
+</ul>
+<p>Please note that restricting cookies may impact the functionality of our Site. For more information on how to manage cookies in your browser, visit:</p>
+<ul>
+    <li>Google Chrome: <a href="https://support.google.com/chrome/answer/95647" target="_blank">support.google.com/chrome/answer/95647</a></li>
+    <li>Mozilla Firefox: <a href="https://support.mozilla.org/en-US/kb/enable-and-disable-cookies-website-preferences" target="_blank">support.mozilla.org/en-US/kb/enable-and-disable-cookies-website-preferences</a></li>
+    <li>Apple Safari: <a href="https://support.apple.com/en-us/guide/safari/sfri11471/mac" target="_blank">support.apple.com/en-us/guide/safari/sfri11471/mac</a></li>
+    <li>Microsoft Edge: <a href="https://support.microsoft.com/en-us/microsoft-edge/view-cookies" target="_blank">support.microsoft.com/en-us/microsoft-edge/view-cookies</a></li>
+</ul>
+
+<h3>6.3 Opt-Out Tools</h3>
+<p>You may also opt out of certain third-party cookies using the following tools:</p>
+<ul>
+    <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank">tools.google.com/dlpage/gaoptout</a> (browser add-on)</li>
+    <li>Meta/Facebook Ads: <a href="https://www.facebook.com/settings?tab=ads" target="_blank">www.facebook.com/settings?tab=ads</a></li>
+    <li>LinkedIn Ads: <a href="https://www.linkedin.com/psettings/guest-controls" target="_blank">www.linkedin.com/psettings/guest-controls</a></li>
+    <li>Network Advertising Initiative: <a href="https://optout.networkadvertising.org" target="_blank">optout.networkadvertising.org</a></li>
+    <li>Digital Advertising Alliance: <a href="https://optout.aboutads.info" target="_blank">optout.aboutads.info</a></li>
+</ul>
+<p>Please note that opting out of targeted advertising does not mean you will no longer see ads — it means the ads you see will be less tailored to your interests.</p>
+
+<h3>6.4 Do Not Track</h3>
+<p>Some browsers include a "Do Not Track" (DNT) feature that signals to websites that you do not want to be tracked. Our Site does not currently respond to DNT signals because there is no industry-wide standard for DNT compliance. We will update this practice if a standard is established.</p>
+
+<h2>7. Updates to This Cookie Policy</h2>
+<p>We may update this Cookie Policy from time to time to reflect changes in the cookies we use or for operational, legal, or regulatory reasons. We will notify you of material changes by updating the "Last Updated" date at the top of this policy and, where appropriate, by displaying a notice on our Site.</p>
+<p>We encourage you to review this Cookie Policy periodically to stay informed about our use of cookies.</p>
+
+<h2>8. Contact Us</h2>
+<p>If you have any questions about our use of cookies or this Cookie Policy, please contact us:</p>
+<p class="contact-details">
+    <strong>Build Your Castle, Inc.</strong><br>
+    Attn: Privacy & Legal Team<br>
+    Email: <a href="mailto:legal@buildyourcastle.ai">legal@buildyourcastle.ai</a><br>
+    Website: <a href="https://buildyourcastle.ai">buildyourcastle.ai</a>
+</p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand-col">
+                    <img src="./public/images/common/logo-color.svg?v=4" alt="Castle" class="footer-brand" style="height: 48px; object-fit: contain;">
+                    <p style="margin-bottom: 20px;">Castle Is The OS Of Women's <span style="color: #A03FA3;">Wealth.</span></p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/buildyourcastle.ai/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="https://www.linkedin.com/company/buildyourcastle/about/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="https://www.youtube.com/@BuildYourCastle_ai" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <a href="https://x.com/BuildYourCastle" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="masterclass.html">MasterClass</a>
+                    <a href="partners.html">Partners</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about.html">We Are Castle</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <a href="cookie-policy.html">Cookie Policy</a>
+                </div>
+            </div>
+            
+            <div class="footer-disclaimer" style="text-align: center; font-size: 11px; color: #6B7280; margin-bottom: 15px;">
+                All images used on this site were created or enhanced using AI and are intended for illustrative purposes only.
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Castle. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+<script id="title-dots">
+(function(){
+  var PURPLE='#A03FA3',TEAL='#2F9E94';
+  function isPurple(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);if(!m)return false;var r=+m[1],g=+m[2],b=+m[3];return r>g+30&&b>g+30&&Math.abs(r-b)<90;}
+  var SMALL=/^(a|an|the|and|but|or|nor|for|of|to|in|on|at|by|with|from|as|via|into|de|del|la|las|el|los|lo|le|un|una|unos|unas|y|e|o|u|al|en|con|por|para|sin|tu|tus|su|sus|mi|mis|que|se|te|me|nos|les|le|with|than|that|si|ni)$/i;
+  var CLITIC=/^(te|me|nos|les|le|es)$/i;
+  function titleCase(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,first=!(el.tagName==='SPAN'&&el.previousElementSibling&&getComputedStyle(el).display==='block'&&/^(la|el|los|las|de|del|que|con|y|and|that|of|the)\b/i.test(el.textContent.trim()));
+    while((n=w.nextNode())){
+      if(!n.nodeValue.trim())continue;
+      n.nodeValue=n.nodeValue.replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*/g,function(word,off){
+        var isFirst=first&&off===n.nodeValue.search(/[A-Za-zÀ-ÿ]/);
+        first=false;
+        var c=word.charAt(0);
+        if(!isFirst&&CLITIC.test(word))return word.toLowerCase();
+        if(c!==c.toLowerCase())return word;
+        if(!isFirst&&SMALL.test(word))return word;
+        return c.toUpperCase()+word.slice(1);
+      });
+    }
+    /* última palabra de la frase: se escribe con mayúscula aunque sea pronombre/conector corto (p. ej. "Castle Cambia Eso.") */
+    var w2=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n2,last=null;
+    while((n2=w2.nextNode())){if(/[A-Za-zÀ-ÿ]/.test(n2.nodeValue))last=n2;}
+    if(last){last.nodeValue=last.nodeValue.replace(/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*)([^A-Za-zÀ-ÿ]*)$/,function(m,wd,rest){return wd.charAt(0).toUpperCase()+wd.slice(1)+rest;});}
+  }
+
+  function dotViolet(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return (m&&+m[1]>235&&+m[2]>235&&+m[3]>235)?'#B85AB8':'#A03FA3';}
+  function onPhoto(el){var a=el;while(a&&a!==document.documentElement){var bi=getComputedStyle(a).backgroundImage;if(bi&&bi!=='none'&&/url\(/.test(bi))return true;if(a.classList&&(a.classList.contains('hero')))return true;a=a.parentElement;}return false;}
+  function lilacOnDark(){
+    document.querySelectorAll('body *').forEach(function(e){
+      if(e.children.length&&!e.classList.contains('highlight'))return;
+      var cs=getComputedStyle(e);
+      if(cs.color==='rgb(160, 63, 163)'&&e.textContent.trim()&&onPhoto(e)){e.style.setProperty('color','#B85AB8','important');}
+    });
+  }
+  function bgOf(el){var a=el;while(a&&a!==document.documentElement){var b=getComputedStyle(a).backgroundColor;if(b&&!/rgba\(0, 0, 0, 0\)|transparent/.test(b))return b;a=a.parentElement;}return '';}
+  function mk(color){var s=document.createElement('span');s.className='title-dot';s.textContent='.';s.style.setProperty('color',color,'important');s.style.setProperty('-webkit-text-fill-color',color,'important');return s;}
+  function run(){
+    var sel='h1,h2,h3,h4,div[style*="Cal Sans"],p[style*="Cal Sans"],span[style*="display: block"][style*="Cal Sans"]';
+    document.querySelectorAll(sel).forEach(function(el){
+      if(el.dataset.dot||el.closest('footer,.blog-title,.blog-section,nav,header')||el.matches('.blog-title'))return;
+      if(el.querySelector('h1,h2,h3,h4'))return;
+      titleCase(el);
+      var full=el.textContent.replace(/\s+/g,' ').trim();
+      if(/^(this is (not \(just\) )?about|bring what makes you powerful|no se trata \(solo\) de|se trata de|trae lo que te hace poderosa)/i.test(full)&&full.length<60)return;
+      var nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+      while((n=w.nextNode())){if(n.nodeValue.trim())nodes.push(n);}
+      if(!nodes.length)return;
+      var last=nodes[nodes.length-1],lt=last.nodeValue.replace(/\s+$/,''),lch=lt.slice(-1);
+      if(/[?!:,;]/.test(lch))return;
+      el.dataset.dot='1';
+      // 1) find existing periods that end a word (not ellipsis / decimals / abbreviations like "S.A.")
+      var found=[];
+      nodes.forEach(function(nd){
+        var s=nd.nodeValue,re=/([A-Za-zÀ-ÿ0-9\)'’"”])\.(?=\s|$)/g,m;
+        while((m=re.exec(s))){found.push({node:nd,idx:m.index+1});}
+      });
+      var needFinal=lch!=='.';
+      var total=found.length+(needFinal?1:0);
+      var bg=isPurple(bgOf(el))||/^(live masterclass series|serie masterclass en vivo)/i.test(full);
+      // 2) decide colors
+      function colorFor(i,textColor){
+        if(total>=2&&!bg)return i%2===0?TEAL:dotViolet(textColor);
+        return (isPurple(textColor)||bg||el.querySelector('[style*="A03FA3"],[style*="a03fa3"],.highlight'))?TEAL:dotViolet(textColor);
+      }
+      // 3) rebuild each text node with its periods wrapped
+      var byNode=[];
+      found.forEach(function(f,i){var e=null;for(var q=0;q<byNode.length;q++){if(byNode[q].node===f.node)e=byNode[q];}if(!e){e={node:f.node,list:[]};byNode.push(e);}e.list.push({idx:f.idx,i:i});});
+      byNode.forEach(function(e){
+        var nd=e.node,s=nd.nodeValue,par=nd.parentNode;
+        var tc=getComputedStyle(par).color;
+        var frag=document.createDocumentFragment(),pos=0;
+        e.list.forEach(function(it){
+          frag.appendChild(document.createTextNode(s.slice(pos,it.idx)));
+          frag.appendChild(mk(colorFor(it.i,tc)));
+          pos=it.idx+1;
+        });
+        frag.appendChild(document.createTextNode(s.slice(pos)));
+        if(/flex|grid/.test(getComputedStyle(par).display)){var wrap=document.createElement('span');wrap.appendChild(frag);par.replaceChild(wrap,nd);}
+        else par.replaceChild(frag,nd);
+      });
+      if(needFinal){
+        var w3=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),x;last=null;
+        while((x=w3.nextNode())){if(x.nodeValue.trim())last=x;}
+        lt=last.nodeValue.replace(/\s+$/,'');
+        var tc2=getComputedStyle(last.parentElement).color;
+        var dot2=mk(colorFor(found.length,tc2));
+        var tail2=last.nodeValue.slice(lt.length);
+        var par2=last.parentNode;
+        if(/flex|grid/.test(getComputedStyle(par2).display)){var w2=document.createElement('span');par2.insertBefore(w2,last);w2.appendChild(last);par2=w2;}
+        last.nodeValue=lt;
+        par2.insertBefore(dot2,last.nextSibling);
+        if(tail2)par2.insertBefore(document.createTextNode(tail2),dot2.nextSibling);
+      }
+    });
+  }
+  function all(){run();lilacOnDark();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+})();
+</script>
+<script id="no-widow-js">
+(function(){
+  function glue(v,k){var parts=v.split(/(\s+)/),idx=[],i;for(i=parts.length-1;i>=0&&idx.length<k;i--){if(/\S/.test(parts[i]))idx.push(i);}
+    if(idx.length<k)return v;var lo=idx[idx.length-1];for(i=lo+1;i<=idx[0];i++){if(/^\s+$/.test(parts[i]))parts[i]='\u00A0';}return parts.join('');}
+  function fix(){
+    document.querySelectorAll('p,li,.team-role').forEach(function(e){
+      if(e.closest('footer'))return;
+      var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,nodes=[];
+      while(n=w.nextNode()){if(/\S/.test(n.nodeValue))nodes.push(n);}
+      nodes.forEach(function(t,i){
+        var nx=t.nextSibling;while(nx&&nx.nodeType===3&&!/\S/.test(nx.nodeValue))nx=nx.nextSibling;
+        var endsLine=(i===nodes.length-1)||(nx&&nx.nodeName==='BR');
+        if(!endsLine)return;
+        var words=t.nodeValue.trim().split(/\s+/).length;
+        if(words>=5)t.nodeValue=glue(t.nodeValue,3);
+      });
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
+  window.addEventListener('load',function(){fix();setTimeout(fix,300)});setTimeout(fix,800);setTimeout(fix,1600);
+})();
+</script>
+<script src="./feedback.js" defer></script>
+</body>
+</html>
